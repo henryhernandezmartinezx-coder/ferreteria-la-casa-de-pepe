@@ -265,10 +265,149 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* PANTALLA DE APERTURA: LA CASA DE PEPE */
+    #pantalla-apertura {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      background: #fff;
+      color: #17324d;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+
+    #pantalla-apertura.oculta {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-apertura {
+      width: min(58vw, 210px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .herramienta {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    #herramienta-martillo {
+      animation: entrar-martillo .72s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    #herramienta-llave {
+      animation: entrar-llave .72s .12s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    #herramienta-destornillador {
+      animation: entrar-destornillador .72s .22s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .brillo-logo {
+      animation: brillo-apertura .8s .55s ease-out both;
+      transform-origin: center;
+    }
+
+    .texto-apertura {
+      margin: 0;
+      color: #17324d;
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-align: center;
+      opacity: 0;
+      animation: texto-aparece .5s .62s ease-out forwards;
+    }
+
+    .subtexto-apertura {
+      margin: -7px 0 0;
+      color: #687788;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      opacity: 0;
+      animation: texto-aparece .45s .82s ease-out forwards;
+    }
+
+    @keyframes entrar-martillo {
+      from { transform: translate(-42px,-35px) rotate(-28deg); opacity: 0; }
+      to   { transform: translate(0,0) rotate(0); opacity: 1; }
+    }
+
+    @keyframes entrar-llave {
+      from { transform: translate(42px,-30px) rotate(28deg); opacity: 0; }
+      to   { transform: translate(0,0) rotate(0); opacity: 1; }
+    }
+
+    @keyframes entrar-destornillador {
+      from { transform: translate(0,40px) rotate(22deg); opacity: 0; }
+      to   { transform: translate(0,0) rotate(0); opacity: 1; }
+    }
+
+    @keyframes brillo-apertura {
+      0%   { opacity: 0; transform: scale(.55); }
+      65%  { opacity: .8; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+
+    @keyframes texto-aparece {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #herramienta-martillo,
+      #herramienta-llave,
+      #herramienta-destornillador,
+      .brillo-logo,
+      .texto-apertura,
+      .subtexto-apertura {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+      }
+      #pantalla-apertura {
+        transition-duration: .01ms;
+      }
+    }
+
   </style>
 </head>
 
 <body>
+
+  <div id="pantalla-apertura" role="status" aria-label="Abriendo La Casa de Pepe">
+    <svg class="logo-apertura" viewBox="0 0 220 220" role="img" aria-label="Herramientas formando un emblema">
+      <circle cx="110" cy="110" r="91" fill="#f7f9fb" stroke="#e5a329" stroke-width="4"/>
+      <circle class="brillo-logo" cx="110" cy="110" r="76" fill="none" stroke="#e5a329" stroke-width="7"/>
+      <g id="herramienta-martillo" class="herramienta" stroke="#17324d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M66 63 L116 113"/>
+        <path d="M53 47 L74 39 L92 57 L84 78 L66 60 Z" fill="#e5a329"/>
+        <path d="M111 108 L125 122"/>
+      </g>
+      <g id="herramienta-llave" class="herramienta" stroke="#17324d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M151 49 C135 43 120 54 121 69 C122 77 128 83 136 85 L101 120 L115 134 L150 99 C162 102 174 94 176 82 C178 73 174 65 168 60 L158 72 L146 70 L144 58 Z" fill="#fff"/>
+      </g>
+      <g id="herramienta-destornillador" class="herramienta" stroke="#17324d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M82 145 L127 100"/>
+        <path d="M67 143 L82 128 L96 142 L81 157 Z" fill="#e5a329"/>
+        <path d="M127 100 L139 88"/>
+      </g>
+      <path d="M70 166 L150 166" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <h1 class="texto-apertura">LA CASA DE PEPE</h1>
+    <p class="subtexto-apertura">FERRETERÍA · CATÁLOGO</p>
+  </div>
+
   <main>
     <h1>Ferretería La Casa de Pepe</h1>
 
@@ -330,6 +469,25 @@
   </main>
 
   <script>
+
+    // Ocultar la pantalla de apertura y mostrar el catálogo.
+    // El catálogo continúa cargándose con el funcionamiento habitual.
+    (function iniciarPantallaApertura() {
+      const pantalla = document.getElementById("pantalla-apertura");
+      if (!pantalla) return;
+
+      const duracion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 250
+          : 1650;
+
+      window.setTimeout(() => {
+        pantalla.classList.add("oculta");
+        window.setTimeout(() => pantalla.remove(), 500);
+      }, duracion);
+    })();
+
+
     // ======================================
     // CONFIGURACIÓN
     // ======================================
