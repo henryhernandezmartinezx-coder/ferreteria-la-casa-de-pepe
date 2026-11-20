@@ -756,8 +756,10 @@
         return "—";
       }
 
-      // La existencia es una cantidad, no un precio: quitar el símbolo monetario.
-      return String(valor).replace(/\$/g, "").trim();
+      // La existencia es una cantidad, no un precio: quitar el símbolo monetario
+      // y los decimales .00 cuando representan una cantidad entera.
+      const texto = String(valor).replace(/\$/g, "").trim();
+      return texto.replace(/([+-]?\d+)[.,]00$/, "$1");
     }
 
     function crearDato(etiqueta, valor) {
