@@ -33,68 +33,6 @@
       margin: 0 auto;
     }
 
-    .barra-superior {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 8px 0 12px;
-    }
-
-    .barra-superior h1 {
-      flex: 1;
-      margin: 0;
-      text-align: left;
-    }
-
-    #boton-pedido {
-      flex: 0 0 auto;
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 13px;
-      background: #20a85a;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 2px 7px rgba(0,0,0,.25);
-    }
-
-    #boton-pedido:hover { background: #168747; }
-
-    .controles-compra {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cantidad-compra {
-      width: 92px;
-      padding: 9px;
-      border: 1px solid #aab2bb;
-      border-radius: 7px;
-      font-size: 15px;
-    }
-
-    .anadir-pedido {
-      border: 0;
-      border-radius: 7px;
-      padding: 10px 13px;
-      background: #e99d13;
-      color: #202938;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .anadir-pedido:hover { background: #f5b936; }
-
-    @media (max-width: 480px) {
-      .barra-superior { align-items: stretch; }
-      .barra-superior h1 { font-size: 21px; }
-      #boton-pedido { max-width: 48%; font-size: 12px; padding: 9px; }
-    }
-
     h1 {
       text-align: center;
       color: #fff;
@@ -556,10 +494,7 @@
   </div>
   <main>
     
-    <div class="barra-superior">
-      <h1>Ferretería La Casa de Pepe</h1>
-      <button id="boton-pedido" type="button">🛒 Pedido (0) · TXT + WhatsApp</button>
-    </div>
+    <h1>Ferretería La Casa de Pepe</h1>
 
     <div class="temporada-navidad" aria-label="Temporada navideña">🎄 ✨ ¡La magia de la Navidad también llega a tu hogar! 🎁</div>
 
@@ -700,8 +635,6 @@
     const resumenCambios = document.getElementById("resumen-cambios");
     const listaCambios = document.getElementById("lista-cambios");
     const cerrarCambios = document.getElementById("cerrar-cambios");
-    const botonPedido = document.getElementById("boton-pedido");
-    const pedido = new Map();
 
 
     // ======================================
@@ -943,43 +876,7 @@
           crearDato("Precio", p.precio || "Consultar")
         );
 
-        const controles = document.createElement("div");
-        controles.className = "controles-compra";
-
-        const cantidad = document.createElement("input");
-        cantidad.className = "cantidad-compra";
-        cantidad.type = "number";
-        cantidad.min = "1";
-        cantidad.step = "1";
-        cantidad.value = "1";
-        cantidad.inputMode = "numeric";
-        cantidad.setAttribute("aria-label", "Cantidad a comprar de " + p.producto);
-
-        const anadir = document.createElement("button");
-        anadir.className = "anadir-pedido";
-        anadir.type = "button";
-        anadir.textContent = "Añadir al pedido";
-        anadir.addEventListener("click", () => {
-          const unidades = Math.floor(Number(cantidad.value));
-          if (!Number.isFinite(unidades) || unidades < 1) {
-            alert("Introduce una cantidad válida, mayor que cero.");
-            cantidad.focus();
-            return;
-          }
-          const clave = String(p.id ?? p.producto).trim();
-          const existente = pedido.get(clave);
-          pedido.set(clave, {
-            producto: p.producto,
-            precio: p.precio || "Consultar",
-            cantidad: unidades + (existente ? existente.cantidad : 0)
-          });
-          actualizarBotonPedido();
-          anadir.textContent = "Añadido ✓";
-          setTimeout(() => { anadir.textContent = "Añadir al pedido"; }, 1100);
-        });
-
-        controles.append(cantidad, anadir);
-        tarjeta.append(nombre, datos, controles);
+        tarjeta.append(nombre, datos);
         resultados.appendChild(tarjeta);
       });
 
@@ -992,46 +889,6 @@
       botonMas.style.display =
         total > visibles.length ? "block" : "none";
     }
-
-    function actualizarBotonPedido() {
-      const total = Array.from(pedido.values()).reduce((suma, item) => suma + item.cantidad, 0);
-      botonPedido.textContent = "🛒 Pedido (" + total + ") · TXT + WhatsApp";
-    }
-
-    function exportarPedido() {
-      if (pedido.size === 0) {
-        alert("Todavía no has añadido productos al pedido.");
-        return;
-      }
-
-      const lineas = [
-        "PEDIDO - FERRETERÍA LA CASA DE PEPE",
-        "Fecha: " + new Date().toLocaleString("es"),
-        "",
-        ...Array.from(pedido.values()).map((item, indice) =>
-          (indice + 1) + ". " + item.producto + " | Cantidad: " + item.cantidad + " | Precio: " + item.precio
-        ),
-        "",
-        "Total de unidades: " + Array.from(pedido.values()).reduce((suma, item) => suma + item.cantidad, 0)
-      ];
-      const contenido = lineas.join("\r\n");
-      const archivo = new Blob(["\uFEFF" + contenido], { type: "text/plain;charset=utf-8" });
-      const urlArchivo = URL.createObjectURL(archivo);
-      const enlace = document.createElement("a");
-      enlace.href = urlArchivo;
-      enlace.download = "Pedido_La_Casa_de_Pepe.txt";
-      document.body.appendChild(enlace);
-      enlace.click();
-      enlace.remove();
-      setTimeout(() => URL.revokeObjectURL(urlArchivo), 1500);
-
-      const mensaje = "PEDIDO - FERRETERÍA LA CASA DE PEPE\n\n" + lineas.slice(3).join("\n");
-      const telefono = "5353991514";
-      const urlWhatsApp = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
-      window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
-    }
-
-    botonPedido.addEventListener("click", exportarPedido);
 
     function formatearExistencia(valor) {
       if (valor === null || valor === undefined || String(valor).trim() === "") {
