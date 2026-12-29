@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2a">
+<title>One Piece Card Game | Guía del principiante</title>
+<style>
+:root{--navy:#101b2a;--navy2:#17283b;--red:#c83e36;--gold:#e5b85c;--paper:#f5f1e8;--ink:#202a35;--muted:#687382;--line:#ded8ca;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e5dc;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65}
+.top{background:linear-gradient(120deg,#0d1725 0%,#1b3048 60%,#7d302e 100%);color:white;padding:42px 24px 34px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:330px;height:330px;border:2px solid #ffffff22;border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08}
+.top-inner{max-width:1200px;margin:auto;position:relative;z-index:1}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:#f0c66e;font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;margin:12px 0;max-width:780px;letter-spacing:-.04em}
+.subtitle{max-width:700px;color:#e4e9ef;font-size:1.05rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:.8rem;color:#fff}
+.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;padding:24px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--navy);color:white;border-radius:16px;padding:18px 14px;box-shadow:0 10px 30px #17283b22}
+nav .navtitle{font-weight:900;color:var(--gold);padding:4px 10px 12px;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem}
+nav a{display:block;text-decoration:none;color:#d9e1e9;padding:7px 10px;border-radius:8px;font-size:.88rem;line-height:1.35}
+nav a:hover{background:#ffffff16;color:#fff}
+nav .small{font-size:.75rem;color:#9eacba;margin:12px 10px 4px;text-transform:uppercase;letter-spacing:.1em}
+main{min-width:0}
+section{background:var(--paper);border:1px solid #e0d9cb;border-radius:16px;padding:clamp(20px,4vw,38px);margin-bottom:22px;box-shadow:0 5px 18px #24364a0a;scroll-margin-top:18px}
+section.hero{background:linear-gradient(135deg,#fffaf0,#eee5d4)}
+h2{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.15;margin:0 0 16px;color:var(--navy);letter-spacing:-.025em}
+h3{font-size:1.14rem;margin:24px 0 8px;color:#263b51}
+p{margin:9px 0 14px}strong{color:#17283b}
+.lead{font-size:1.08rem;color:#485563}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 7px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;background:#efe1c2;color:#67491b;padding:3px 7px;margin-bottom:8px}
+.callout{border-left:4px solid var(--red);background:#fff;border-radius:8px;padding:13px 16px;margin:18px 0}
+.note{border-left-color:#d1a343;background:#fff9e9}
+.warning{border-left-color:#b54b42;background:#fff2ef}
+figure{margin:20px 0;background:#fff;border:1px solid var(--line);padding:10px;border-radius:12px}
+figure img,figure svg{display:block;max-width:100%;width:100%;height:auto;max-height:680px;object-fit:contain;border-radius:7px}
+figcaption{font-size:.78rem;color:var(--muted);padding:8px 4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:white;border-radius:10px;overflow:hidden;font-size:.92rem}
+th{background:var(--navy);color:white;text-align:left}td,th{padding:11px 12px;border-bottom:1px solid #e5e1d8;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 14px 46px;min-height:38px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--red);color:white;font-weight:900;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.phase{display:grid;grid-template-columns:52px 1fr;gap:13px;margin:14px 0;background:white;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.phase .num{background:var(--navy);color:var(--gold);font-weight:900;font-size:1.3rem;border-radius:10px;display:grid;place-items:center}
+.phase h3{margin:0 0 4px}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.color{padding:14px;border-radius:10px;color:white;min-height:115px}
+.red{background:#b93632}.green{background:#32784b}.blue{background:#28618c}.purple{background:#69458d}.black{background:#30343b}.yellow{background:#c69a25;color:#1d2430}
+.example{background:#16283b;color:#f3f5f8;padding:17px;border-radius:12px;margin:15px 0}
+.example strong{color:#f1c56b}
+.footer{background:#101b2a;color:#cbd4df;padding:28px;text-align:center;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--red);color:white;font-weight:800;cursor:pointer}
+button.secondary{background:#fff;color:var(--navy);border:1px solid #ffffff66}
+a{color:#9d342f}
+.source-list li{margin:8px 0}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.top{padding:34px 20px}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav .navtitle{grid-column:1/-1}nav .small{grid-column:1/-1}.grid{grid-template-columns:1fr}.colors{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.layout{padding:9px}.top{padding:30px 18px}nav{grid-template-columns:1fr 1fr;padding:12px}nav a{font-size:.82rem;padding:7px}section{padding:19px 16px;border-radius:12px}.colors{grid-template-columns:1fr 1fr}table{font-size:.82rem}td,th{padding:8px}}
+@media print{body{background:white}.top{padding:22px;background:#17283b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.layout{display:block;padding:0;max-width:none}nav,.actions{display:none!important}section{box-shadow:none;break-inside:avoid;border:1px solid #bbb;margin:0 0 12px;padding:20px}a{color:inherit;text-decoration:none}.footer{background:white;color:#333}}
+
+.quiz-intro{color:var(--muted);margin-top:-4px;max-width:850px}
+.quiz-shell{max-width:900px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,30px);box-shadow:0 12px 35px #17283b12}
+.quiz-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.quiz-heading h3{font-size:clamp(1.15rem,2.5vw,1.55rem);margin:5px 0 0;color:var(--navy)}
+.quiz-eyebrow{font-size:.7rem;letter-spacing:.16em;font-weight:900;color:#a43b34}
+.quiz-total{white-space:nowrap;background:#f5f1e8;color:#655b49;border-radius:30px;padding:6px 10px;font-size:.78rem;font-weight:800}
+.quiz-status{display:flex;justify-content:space-between;gap:10px;margin:18px 0 9px;color:var(--muted);font-size:.88rem;font-weight:800}
+.quiz-progress{height:9px;background:#ece8df;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,#c83e36,#e5b85c);transition:width .25s ease}
+.quiz-visual{margin:0 0 20px;border:1px solid #e6dfd2;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#f8f4eb,#e9e2d5)}.quiz-visual svg{display:block;width:100%;height:auto;max-height:245px}.quiz-visual figcaption{padding:7px 12px;margin:0;background:#fffaf2;color:#697482;font-size:.78rem;text-align:center}.quiz-question-label{font-size:.72rem;font-weight:900;letter-spacing:.15em;color:#9a7460;margin-bottom:7px}
+.quiz-question-text{font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.35;margin:0 0 18px;color:var(--navy)}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:#fbfaf7;color:var(--ink);border:1px solid #ded8ca;border-radius:12px;padding:13px 14px;font-weight:600;line-height:1.4;transition:border-color .15s,background .15s;}
+.quiz-option:hover:not(:disabled){border-color:#b44a40;background:#fff8f5}
+.quiz-option:focus-visible{outline:3px solid #e5b85c;outline-offset:2px}
+.quiz-option .quiz-letter{flex:0 0 27px;width:27px;height:27px;border-radius:8px;background:#eae5da;color:#3c4652;display:grid;place-items:center;font-size:.82rem;font-weight:900}
+.quiz-option.is-selected{border:2px solid var(--red);background:#fff5f2;padding:12px 13px}
+.quiz-option.is-selected .quiz-letter{background:var(--red);color:white}
+.quiz-option.is-correct{border-color:#32784b;background:#eff8f0}
+.quiz-option.is-correct .quiz-letter{background:#32784b;color:#fff}
+.quiz-option.is-wrong{border-color:#bd433a;background:#fff1ef}
+.quiz-option.is-wrong .quiz-letter{background:#bd433a;color:#fff}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-controls{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.quiz-controls button:disabled{opacity:.45;cursor:not-allowed}
+#quizNext{background:var(--navy)}
+.quiz-feedback{margin-top:17px;padding:14px 16px;border-radius:11px;background:#f4f1e8;border-left:4px solid #c69a25;color:#283442}
+.quiz-feedback.correct{background:#eff7ef;border-left-color:#32784b}
+.quiz-feedback.incorrect{background:#fff1ef;border-left-color:#bd433a}
+.quiz-feedback strong{display:block;margin-bottom:4px}
+.quiz-result{text-align:center;padding:8px 0 0}
+.quiz-final-score{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:14px 0 0;color:var(--navy)}
+.quiz-final-score strong{font-size:clamp(3rem,10vw,5rem);line-height:1;font-weight:950;letter-spacing:-.06em}
+.quiz-final-score span{font-weight:900;color:var(--red);font-size:1.25rem}
+.quiz-result h3{font-size:1.45rem;color:var(--navy);margin:15px 0 5px}
+.quiz-result>p{max-width:620px;margin:0 auto 18px;color:var(--muted)}
+.quiz-review{text-align:left;max-width:760px;margin:18px auto 22px}
+.quiz-review h4{margin:0 0 10px;color:var(--navy)}
+.quiz-review-item{border-top:1px solid var(--line);padding:12px 0}
+.quiz-review-item strong{display:block;color:var(--navy);margin-bottom:4px}
+.quiz-review-item p{margin:3px 0;color:#4d5967;font-size:.92rem}
+.quiz-note{font-size:.9rem;color:var(--muted);margin-top:17px}
+@media(max-width:520px){.quiz-shell{padding:16px 13px;border-radius:13px}.quiz-heading{display:block}.quiz-total{display:inline-block;margin-top:9px}.quiz-option{padding:12px 10px}.quiz-option.is-selected{padding:11px 9px}.quiz-controls{display:grid;grid-template-columns:1fr}.quiz-controls button,.quiz-result>button{width:100%}.quiz-status{font-size:.8rem}}
+@media print{.quiz-shell{box-shadow:none;border:1px solid #aaa}.quiz-controls,.quiz-options,.quiz-progress,.quiz-status{display:none!important}.quiz-question-text{font-size:14pt}.quiz-feedback{display:none!important}.quiz-note:after{content:" La evaluación interactiva debe realizarse en el navegador para poder registrar y calcular la puntuación."}.quiz-result{display:none!important}}
+
+</style>
+
+<script id="tcg-embedded-return-deduplicator">
+(function(){
+  function hideEmbeddedReturnButton(){
+    try {
+      if (window.parent !== window) {
+        var returnButton = document.getElementById('tcg-return-home');
+        if (returnButton) {
+          returnButton.style.setProperty('display', 'none', 'important');
+          returnButton.setAttribute('aria-hidden', 'true');
+          returnButton.setAttribute('tabindex', '-1');
+        }
+      }
+    } catch (e) {}
+  }
+  // The guide button is created later in <body>, so wait until the HTML is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideEmbeddedReturnButton, { once: true });
+  } else {
+    hideEmbeddedReturnButton();
+  }
+})();
+</script>
+</head>
+<body>
+<style id="tcg-return-style">#tcg-return-home{position:fixed;z-index:10000;top:12px;left:12px;background:#e9c477;color:#211b0e;border:1px solid #b99a4d;border-radius:10px;padding:10px 14px;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #0005;cursor:pointer}#tcg-return-home:hover{filter:brightness(1.08)}@media print{#tcg-return-home{display:none!important}}</style>
+<button id="tcg-return-home" type="button" aria-label="Volver a la página de inicio">← Volver a La Casa del TCG</button>
+<script id="tcg-return-script">document.getElementById('tcg-return-home').addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage('tcg-guide-return-home','*');}else{window.location.href='../La_Casa_del_TCG.html';}});</script>
+
+<header class="top"><div class="top-inner">
+<div class="kicker">Manual de aprendizaje · Edición para principiantes</div>
+<h1>ONE PIECE<br>CARD GAME</h1>
+<p class="subtitle">Aprende a jugar desde cero: conoce las cartas, prepara tu mazo, administra tus DON!! y domina los ataques, defensas y efectos.</p>
+<div class="meta"><span class="pill">Guía en español</span><span class="pill">Reglas oficiales Bandai</span><span class="pill">Diseñada para móvil</span></div>
+<div class="actions"><button onclick="window.print()">Imprimir / Guardar como PDF</button><button class="secondary" onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">Comenzar la guía</button></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Índice de capítulos"><div class="navtitle">Índice de la guía</div>
+<a href="#inicio">Introducción</a><a href="#componentes">1. Qué necesitas</a><a href="#cartas">2. Tipos de cartas</a><a href="#leer">3. Cómo leer una carta</a><a href="#mazo">4. Construir el mazo</a><a href="#tablero">5. El tablero</a><a href="#preparacion">6. Preparar la partida</a><a href="#turno">7. Las fases del turno</a><a href="#don">8. Sistema DON!!</a><a href="#combate">9. Ataques y combate</a><a href="#defensa">10. Cómo defenderte</a><a href="#efectos">11. Efectos y palabras clave</a><a href="#colores">12. Los seis colores</a><a href="#estrategia">13. Construir estrategia</a><a href="#ejemplo">14. Ejemplo de turno</a><a href="#errores">15. Errores comunes</a><a href="#glosario">16. Glosario</a><a href="#referencias">Reglas y recursos oficiales</a><a href="#preguntas">17. Evaluación: pon a prueba lo aprendido</a>
+</nav>
+<main>
+<section id="inicio" class="hero">
+<span class="tag">Antes de empezar</span><h2>¡Bienvenido al mundo del One Piece Card Game!</h2>
+<p class="lead">One Piece Card Game es un juego de cartas para dos jugadores. Cada persona utiliza un Líder, un mazo de 50 cartas y un mazo separado de 10 cartas DON!!. El objetivo es superar al Líder rival y reducir sus cartas de Vida hasta poder derrotarlo.</p>
+<p>Esta guía explica las reglas generales. Los efectos impresos en las cartas pueden modificar lo que normalmente ocurre: <strong>cuando una carta contradice una regla general, sigue el texto de la carta y las reglas oficiales aplicables.</strong></p>
+<div class="callout note"><strong>Consejo:</strong> aprende primero el flujo del turno y el uso de DON!!. Después practica ataques, Counter y Trigger. Es la base para entender casi cualquier mazo.</div>
+</section>
+<section id="componentes"><h2>1. ¿Qué necesitas para jugar?</h2>
+<div class="grid">
+<div class="card"><span class="tag">1 carta</span><h3>Leader (Líder)</h3><p>Representa al capitán de tu estrategia. Permanece en el campo y puede atacar y utilizar efectos. Su color determina qué cartas puedes incluir en tu mazo.</p></div>
+<div class="card"><span class="tag">50 cartas</span><h3>Mazo principal</h3><p>Contiene cartas Character, Event y Stage. Se baraja y se coloca boca abajo en la zona de Deck.</p></div>
+<div class="card"><span class="tag">10 cartas</span><h3>Mazo DON!!</h3><p>Es un mazo separado. Sus cartas pagan costes o se asignan al Líder y a los personajes para aumentar su poder.</p></div>
+<div class="card"><span class="tag">Recomendado</span><h3>Tapete y accesorios</h3><p>Un tapete ayuda a identificar las zonas. También puedes usar protectores de cartas y contadores para llevar la Vida o los efectos temporales.</p></div>
+</div>
+</section>
+<section id="cartas"><h2>2. Conoce los tipos de cartas</h2>
+<p>El juego utiliza cinco tipos principales. Cada uno cumple una función diferente y tiene una ubicación específica.</p>
+<figure><svg viewBox="0 0 900 700" role="img" aria-labelledby="cardsTitle cardsDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="cardsTitle">Los cinco tipos de cartas de One Piece Card Game</title>
+<desc id="cardsDesc">Infografía con Leader, Character, Event, Stage y DON!!, y una descripción breve de la función de cada tipo.</desc>
+<defs>
+  <linearGradient id="cardsBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f4e9"/><stop offset="1" stop-color="#e9e1d1"/></linearGradient>
+  <filter id="cardsShadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#18283b" flood-opacity=".13"/></filter>
+</defs>
+<rect x="0" y="0" width="900" height="700" rx="20" fill="url(#cardsBg)"/>
+<text x="450" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="800" fill="#17283b">LOS 5 TIPOS DE CARTAS</text>
+<text x="450" y="87" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#687382">Cada tipo cumple una función diferente durante la partida</text>
+<!-- Leader -->
+<g filter="url(#cardsShadow)"><rect x="35" y="120" width="400" height="220" rx="17" fill="#fff" stroke="#c83e36" stroke-width="4"/></g>
+<rect x="58" y="143" width="112" height="150" rx="10" fill="#f7e3d6" stroke="#c83e36" stroke-width="3"/>
+<circle cx="114" cy="197" r="28" fill="#c83e36"/><path d="M114 175 L121 190 L138 192 L125 204 L129 221 L114 212 L99 221 L103 204 L90 192 L107 190 Z" fill="#fff"/>
+<text x="114" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#8b302b">LEADER</text>
+<text x="190" y="180" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#17283b">LEADER</text>
+<text x="190" y="215" font-family="Arial,sans-serif" font-size="18" fill="#485563">Tu carta principal.</text>
+<text x="190" y="243" font-family="Arial,sans-serif" font-size="18" fill="#485563">Define colores y estrategia;</text>
+<text x="190" y="269" font-family="Arial,sans-serif" font-size="18" fill="#485563">permanece en el campo.</text>
+<!-- Character -->
+<g filter="url(#cardsShadow)"><rect x="465" y="120" width="400" height="220" rx="17" fill="#fff" stroke="#28618c" stroke-width="4"/></g>
+<rect x="488" y="143" width="112" height="150" rx="10" fill="#dceaf4" stroke="#28618c" stroke-width="3"/>
+<circle cx="544" cy="197" r="28" fill="#28618c"/><path d="M544 174 C526 184 526 206 544 220 C562 206 562 184 544 174 Z" fill="#fff"/><path d="M531 196 L557 196 M544 182 L544 214" stroke="#28618c" stroke-width="3"/>
+<text x="544" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#214e70">CHARACTER</text>
+<text x="620" y="180" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#17283b">CHARACTER</text>
+<text x="620" y="215" font-family="Arial,sans-serif" font-size="18" fill="#485563">Se juega pagando DON!!.</text>
+<text x="620" y="243" font-family="Arial,sans-serif" font-size="18" fill="#485563">Desarrolla tu campo y puede</text>
+<text x="620" y="269" font-family="Arial,sans-serif" font-size="18" fill="#485563">atacar o defender con efectos.</text>
+<!-- Event -->
+<g filter="url(#cardsShadow)"><rect x="35" y="365" width="400" height="220" rx="17" fill="#fff" stroke="#69458d" stroke-width="4"/></g>
+<rect x="58" y="388" width="112" height="150" rx="10" fill="#eee5f5" stroke="#69458d" stroke-width="3"/>
+<circle cx="114" cy="442" r="31" fill="#69458d"/><path d="M114 416 L120 435 L140 442 L120 449 L114 468 L108 449 L88 442 L108 435 Z" fill="#fff"/>
+<text x="114" y="515" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#563976">EVENT</text>
+<text x="190" y="425" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#17283b">EVENT</text>
+<text x="190" y="460" font-family="Arial,sans-serif" font-size="18" fill="#485563">Se juega para resolver una</text>
+<text x="190" y="488" font-family="Arial,sans-serif" font-size="18" fill="#485563">acción o efecto puntual.</text>
+<text x="190" y="516" font-family="Arial,sans-serif" font-size="18" fill="#485563">Algunas tienen [Counter].</text>
+<!-- Stage -->
+<g filter="url(#cardsShadow)"><rect x="465" y="365" width="400" height="220" rx="17" fill="#fff" stroke="#32784b" stroke-width="4"/></g>
+<rect x="488" y="388" width="112" height="150" rx="10" fill="#e1f0e4" stroke="#32784b" stroke-width="3"/>
+<rect x="510" y="410" width="68" height="55" rx="7" fill="#32784b"/><path d="M520 455 L533 434 L544 445 L558 422 L570 455 Z" fill="#fff"/>
+<text x="544" y="515" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#28613e">STAGE</text>
+<text x="620" y="425" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#17283b">STAGE</text>
+<text x="620" y="460" font-family="Arial,sans-serif" font-size="18" fill="#485563">Se coloca en la zona Stage.</text>
+<text x="620" y="488" font-family="Arial,sans-serif" font-size="18" fill="#485563">Aporta apoyo continuo;</text>
+<text x="620" y="516" font-family="Arial,sans-serif" font-size="18" fill="#485563">solo puedes tener una propia.</text>
+<!-- DON -->
+<g filter="url(#cardsShadow)"><rect x="35" y="598" width="830" height="82" rx="15" fill="#fff" stroke="#c69a25" stroke-width="4"/></g>
+<rect x="55" y="617" width="82" height="44" rx="8" fill="#f8edc9" stroke="#c69a25" stroke-width="2"/><text x="96" y="646" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="900" fill="#604b12">DON!!</text>
+<text x="160" y="632" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#17283b">DON!!</text>
+<text x="260" y="630" font-family="Arial,sans-serif" font-size="17" fill="#485563">Se usa para pagar costes o se asigna para aumentar el poder.</text>
+<text x="260" y="656" font-family="Arial,sans-serif" font-size="17" fill="#485563">Cada DON!! asignado aporta +1000 durante tu turno.</text>
+</svg><figcaption>Esquema ilustrativo de los cinco tipos de cartas. Los diseños son representaciones simplificadas; consulta el texto de cada carta para conocer sus efectos.</figcaption></figure>
+<div class="grid">
+<div class="card"><span class="tag">Líder</span><h3>Leader Card</h3><p>Tu carta principal. Tiene poder, color, atributo de Vida y un efecto. Puede atacar una vez durante tu turno, salvo que un efecto indique otra cosa.</p></div>
+<div class="card"><span class="tag">Unidad</span><h3>Character Card</h3><p>Se juega pagando su coste DON!!. Puede atacar, bloquear si tiene Blocker y activar los efectos indicados en su texto.</p></div>
+<div class="card"><span class="tag">Acción</span><h3>Event Card</h3><p>Se juega pagando su coste y resolviendo su efecto. Algunas tienen efecto [Main] y otras [Counter], que se utilizan durante la batalla rival.</p></div>
+<div class="card"><span class="tag">Apoyo</span><h3>Stage Card</h3><p>Se coloca en la zona Stage. Sus efectos suelen apoyar una estrategia durante varios turnos. Cada jugador puede tener una Stage en su campo.</p></div>
+<div class="card"><span class="tag">Recurso</span><h3>DON!! Card</h3><p>Se utiliza para pagar costes o para dar +1000 de poder a un Líder o Character por cada DON!! asignado durante tu turno. Algunas cartas modifican esta regla.</p></div>
+</div>
+<div class="callout warning"><strong>Importante:</strong> DON!! no es una carta del mazo principal de 50. Se prepara aparte y siempre se juega con exactamente 10 cartas DON!!.</div>
+</section>
+<section id="leer"><h2>3. Cómo leer una carta</h2>
+<p>Antes de jugar, identifica la información impresa en cada carta. Los diseños pueden variar, pero los elementos funcionales se mantienen.</p>
+<table><thead><tr><th>Elemento</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td>Cost</td><td>DON!! que debes descansar para jugar la carta. En las cartas Character y Stage suele aparecer en la parte superior izquierda.</td></tr>
+<tr><td>Power</td><td>Fuerza utilizada para comparar ataques y defensas.</td></tr>
+<tr><td>Color</td><td>Determina la identidad de la carta y las restricciones de construcción del mazo.</td></tr>
+<tr><td>Counter</td><td>Valor que puedes descartar desde la mano durante el paso de Counter, si la carta tiene valor de Counter.</td></tr>
+<tr><td>Effect</td><td>Instrucciones que explican cuándo y cómo se activa la habilidad.</td></tr>
+<tr><td>Trait / Tipo</td><td>Afiliación o característica del personaje. Algunos efectos buscan cartas con un Trait concreto.</td></tr>
+<tr><td>Life (Líder)</td><td>Número de cartas que colocas en tu zona de Vida al preparar la partida.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Ejemplo:</strong> si un personaje tiene coste 4 y poder 5000, normalmente necesitas descansar cuatro DON!! para jugarlo. Una vez en el campo, podrá atacar con 5000 de poder, salvo modificaciones.</div>
+</section>
+<section id="mazo"><h2>4. Construcción del mazo</h2>
+<p>Tu mazo debe cumplir las reglas básicas siguientes:</p>
+<ul><li>Exactamente <strong>1 carta Leader</strong>.</li><li>Exactamente <strong>50 cartas</strong> en el mazo principal.</li><li>Exactamente <strong>10 cartas DON!!</strong> en el mazo DON!! separado.</li><li>Solo puedes incluir cartas cuyos colores estén permitidos por tu Líder.</li><li>No puedes incluir más de <strong>4 copias del mismo número de carta</strong>, salvo que una regla o efecto de construcción indique una excepción.</li></ul>
+<h3>¿Qué debe llevar un mazo?</h3>
+<p>El mazo principal combina personajes para desarrollar el campo, eventos para responder a situaciones y cartas Stage para aportar apoyo continuo. No existe una proporción universal: depende del Líder y del plan de juego.</p>
+<div class="callout note"><strong>Para empezar:</strong> un Starter Deck es una forma sencilla de aprender porque ya incluye una lista preparada. Juega varias partidas antes de modificar muchas cartas; así podrás identificar qué te falta.</div>
+</section>
+<section id="tablero"><h2>5. Conoce las zonas del tablero</h2>
+<p>Las zonas ordenan las cartas y determinan dónde se realizan las acciones.</p>
+<figure><svg viewBox="0 0 1100 790" role="img" aria-labelledby="boardTitle boardDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="boardTitle">Distribución de las zonas del tablero de One Piece Card Game</title>
+<desc id="boardDesc">Diagrama esquemático del campo de juego con las zonas Life, Character, Leader, Stage, Deck, Trash, Cost y DON!! Deck.</desc>
+<defs>
+ <linearGradient id="boardBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3048"/><stop offset="1" stop-color="#0e1a28"/></linearGradient>
+ <filter id="boardShadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<rect width="1100" height="790" rx="22" fill="#f2ecdf"/>
+<text x="550" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="800" fill="#17283b">DISTRIBUCIÓN DEL TABLERO</text>
+<text x="550" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#687382">Vista desde tu lado de la mesa</text>
+<rect x="25" y="105" width="1050" height="610" rx="24" fill="url(#boardBg)" filter="url(#boardShadow)"/>
+<!-- Life -->
+<rect x="50" y="150" width="150" height="420" rx="14" fill="#f7e4d9" stroke="#d17a61" stroke-width="4"/>
+<text x="125" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#8c3b2e">LIFE</text>
+<g fill="#fff" stroke="#c98b78" stroke-width="2"><rect x="75" y="215" width="100" height="48" rx="7"/><rect x="75" y="276" width="100" height="48" rx="7"/><rect x="75" y="337" width="100" height="48" rx="7"/><rect x="75" y="398" width="100" height="48" rx="7"/><rect x="75" y="459" width="100" height="48" rx="7"/></g>
+<text x="125" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#704238">Vida boca abajo</text>
+<!-- Character area -->
+<rect x="225" y="130" width="625" height="235" rx="14" fill="#e1edf4" stroke="#6c9ebc" stroke-width="4"/>
+<text x="537" y="168" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#214e70">CHARACTER AREA</text>
+<g fill="#fff" stroke="#7ca8c2" stroke-width="2"><rect x="248" y="195" width="105" height="137" rx="8"/><rect x="367" y="195" width="105" height="137" rx="8"/><rect x="486" y="195" width="105" height="137" rx="8"/><rect x="605" y="195" width="105" height="137" rx="8"/><rect x="724" y="195" width="105" height="137" rx="8"/></g>
+<g fill="#28618c" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><text x="300" y="267">1</text><text x="419" y="267">2</text><text x="538" y="267">3</text><text x="657" y="267">4</text><text x="776" y="267">5</text></g>
+<text x="537" y="354" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365a70">Hasta 5 personajes</text>
+<!-- Leader -->
+<rect x="225" y="390" width="195" height="155" rx="13" fill="#f6e0dd" stroke="#c86b63" stroke-width="4"/>
+<text x="322" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#8e342e">LEADER</text>
+<rect x="282" y="448" width="80" height="74" rx="8" fill="#fff" stroke="#d59a93" stroke-width="2"/><text x="322" y="493" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#a3443c">1</text>
+<!-- Stage -->
+<rect x="440" y="390" width="195" height="155" rx="13" fill="#e1efdf" stroke="#76a67c" stroke-width="4"/>
+<text x="537" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#2e6940">STAGE</text>
+<rect x="497" y="448" width="80" height="74" rx="8" fill="#fff" stroke="#91b99a" stroke-width="2"/><text x="537" y="493" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#32784b">1</text>
+<!-- Deck and trash -->
+<rect x="870" y="130" width="180" height="145" rx="13" fill="#e7e2f0" stroke="#957bb0" stroke-width="4"/>
+<text x="960" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#573d78">DECK</text><rect x="923" y="190" width="74" height="62" rx="8" fill="#fff" stroke="#957bb0" stroke-width="2"/><path d="M939 220 L981 220" stroke="#957bb0" stroke-width="4"/>
+<rect x="870" y="295" width="180" height="145" rx="13" fill="#e7e7e7" stroke="#9ca3a9" stroke-width="4"/>
+<text x="960" y="339" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#4e5962">TRASH</text><rect x="923" y="355" width="74" height="62" rx="8" fill="#fff" stroke="#9ca3a9" stroke-width="2"/><path d="M943 370 L977 402 M977 370 L943 402" stroke="#9ca3a9" stroke-width="4"/>
+<!-- Cost area -->
+<rect x="225" y="570" width="625" height="115" rx="13" fill="#f8edc9" stroke="#c69a25" stroke-width="4"/>
+<text x="537" y="612" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#705614">COST AREA</text>
+<g fill="#fff" stroke="#c69a25" stroke-width="2"><rect x="315" y="630" width="68" height="38" rx="6"/><rect x="397" y="630" width="68" height="38" rx="6"/><rect x="479" y="630" width="68" height="38" rx="6"/><rect x="561" y="630" width="68" height="38" rx="6"/><rect x="643" y="630" width="68" height="38" rx="6"/></g>
+<g fill="#705614" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle"><text x="349" y="655">DON!!</text><text x="431" y="655">DON!!</text><text x="513" y="655">DON!!</text><text x="595" y="655">DON!!</text><text x="677" y="655">DON!!</text></g>
+<!-- DON deck -->
+<rect x="50" y="590" width="150" height="95" rx="13" fill="#f4e8bd" stroke="#c69a25" stroke-width="4"/>
+<text x="125" y="626" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="900" fill="#705614">DON!! DECK</text>
+<text x="125" y="657" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#705614">10 cartas</text>
+</svg><figcaption>Diagrama esquemático de las zonas de juego. La ubicación exacta puede variar según el tapete; las zonas y sus funciones corresponden a las reglas del juego.</figcaption></figure>
+<table><thead><tr><th>Zona</th><th>Función</th></tr></thead><tbody>
+<tr><td>Leader Area</td><td>Colocas tu Líder boca arriba. No forma parte de las 50 cartas.</td></tr>
+<tr><td>Character Area</td><td>Colocas tus personajes. Puedes tener hasta 5 Characters a la vez.</td></tr>
+<tr><td>Stage Area</td><td>Colocas una carta Stage. Solo puedes tener una Stage propia en el campo.</td></tr>
+<tr><td>Cost Area</td><td>Colocas DON!! disponibles para pagar costes o asignarlos.</td></tr>
+<tr><td>DON!! Deck</td><td>Contiene tus 10 DON!! boca abajo.</td></tr>
+<tr><td>Deck</td><td>Tu mazo principal de 50 cartas.</td></tr>
+<tr><td>Life Area</td><td>Cartas de Vida colocadas boca abajo al inicio.</td></tr>
+<tr><td>Trash</td><td>Zona de descarte. Aquí van cartas K.O. y cartas usadas cuando las reglas lo indican.</td></tr>
+<tr><td>Hand</td><td>Cartas que tienes en la mano. Tu rival no puede verlas salvo que un efecto lo permita.</td></tr>
+</tbody></table>
+</section>
+<section id="preparacion"><h2>6. Cómo preparar una partida</h2>
+<ol class="steps">
+<li><strong>Prepara los mazos.</strong> Baraja tu mazo de 50 cartas y coloca el DON!! Deck de 10 cartas en su zona.</li>
+<li><strong>Coloca el Líder.</strong> Pon tu Leader boca arriba en la Leader Area.</li>
+<li><strong>Decidan quién empieza.</strong> Pueden usar piedra, papel o tijera. Quien gana el desempate decide quién juega primero.</li>
+<li><strong>Roba cinco cartas.</strong> Cada jugador toma cinco cartas de su mazo para formar la mano inicial.</li>
+<li><strong>Realiza el mulligan si quieres.</strong> Cada jugador puede devolver toda su mano al mazo, barajar y robar cinco cartas una sola vez.</li>
+<li><strong>Prepara la Vida.</strong> Toma del mazo tantas cartas como indique el valor Life de tu Líder y colócalas boca abajo en tu Life Area, sin mirarlas.</li>
+<li><strong>Comienza el primer turno.</strong> El jugador que va primero inicia la partida.</li>
+</ol>
+<div class="callout warning"><strong>Reglas del primer turno:</strong> el jugador que va primero no roba carta y coloca solo 1 DON!! durante su primer turno. Además, ninguno de los dos jugadores puede realizar batallas durante su propio primer turno.</div>
+</section>
+<section id="turno"><h2>7. Las cinco fases del turno</h2>
+<p>El turno sigue siempre este orden. En la Main Phase puedes alternar las acciones permitidas tantas veces como quieras, siempre que puedas pagar sus costes y cumplir sus condiciones.</p>
+<div class="phase"><div class="num">1</div><div><h3>Refresh Phase</h3><p>Activa tus cartas descansadas. Los DON!! asignados a Líderes y personajes regresan al Cost Area descansados. También se resuelven los efectos que ocurren al comienzo del turno.</p></div></div>
+<div class="phase"><div class="num">2</div><div><h3>Draw Phase</h3><p>Roba una carta de tu mazo. El jugador que va primero no roba durante su primer turno.</p></div></div>
+<div class="phase"><div class="num">3</div><div><h3>DON!! Phase</h3><p>Coloca dos DON!! de tu DON!! Deck en el Cost Area activos. El primer jugador coloca solo uno en su primer turno.</p></div></div>
+<div class="phase"><div class="num">4</div><div><h3>Main Phase</h3><p>Puedes jugar Characters, jugar Stage, activar Events y efectos, asignar DON!! y declarar batallas. Puedes combinar estas acciones en el orden que te convenga.</p></div></div>
+<div class="phase"><div class="num">5</div><div><h3>End Phase</h3><p>Se resuelven los efectos que indican que ocurren al final del turno. Después, el turno pasa al rival.</p></div></div>
+</section>
+<section id="don"><h2>8. El sistema DON!!</h2>
+<p>DON!! es el recurso central del juego. Cada carta DON!! puede utilizarse de dos maneras principales: pagar costes o aumentar el poder de tu Líder/personajes.</p>
+<h3>Pagar el coste</h3><p>Para jugar un Character o Stage, descansa en tu Cost Area tantos DON!! activos como indique el coste. Los DON!! descansados no pueden volver a utilizarse para pagar otro coste hasta que se activen.</p>
+<h3>Asignar DON!! para aumentar poder</h3><p>Durante tu turno, puedes mover DON!! activos desde tu Cost Area y colocarlos debajo de tu Líder o de un Character. Cada DON!! asignado proporciona normalmente <strong>+1000 de poder durante tu turno</strong>. No se descansa al asignarlo; queda asociado a esa carta hasta que regrese durante la siguiente Refresh Phase.</p>
+<div class="example"><strong>Ejemplo práctico</strong><br>Tu Líder tiene 5000 de poder. Le asignas 2 DON!!: durante tu turno pasa a tener 7000 de poder. Al comenzar tu próximo turno, esos DON!! regresan a tu Cost Area descansados y tendrás que esperar a que se activen para volver a utilizarlos.</div>
+<div class="callout note"><strong>Decisión estratégica:</strong> cada DON!! que asignas para atacar con más poder deja de estar disponible para pagar cartas ese turno. Decide si necesitas desarrollar tu campo o asegurar un ataque importante.</div>
+</section>
+<section id="combate"><h2>9. Cómo atacar y resolver una batalla</h2>
+<p>En la Main Phase puedes declarar ataques con tu Líder y con tus Characters que estén activos. Para atacar, descansa la carta atacante y elige un objetivo legal: el Líder rival o un Character rival descansado.</p>
+<ol class="steps">
+<li><strong>Declara el ataque.</strong> Descansa tu Líder o Character y anuncia el objetivo.</li>
+<li><strong>Ventana de efectos y Blocker.</strong> Se pueden activar efectos aplicables y el defensor puede usar un Blocker si cumple las condiciones.</li>
+<li><strong>Counter Step.</strong> El defensor puede utilizar cartas Counter de la mano y Events con [Counter] si cumple sus requisitos y paga el coste correspondiente.</li>
+<li><strong>Damage Step.</strong> Se comparan los poderes finales. Si el ataque alcanza o supera el poder del objetivo, el ataque tiene éxito.</li>
+<li><strong>Resuelve el resultado.</strong> Si el ataque al Líder tiene éxito, el defensor recibe daño de Vida. Si ataca a un Character, puede quedar K.O. si el poder atacante alcanza o supera su poder, salvo que un efecto cambie el resultado.</li>
+</ol>
+<div class="callout warning"><strong>Atacar no significa hacer daño automáticamente.</strong> El defensor puede aumentar su poder con Counter, utilizar un Blocker o activar efectos que cambien la batalla. El resultado depende del poder final y de los efectos aplicados.</div>
+<h3>¿Qué ocurre cuando el Líder recibe daño?</h3><p>Si el ataque al Líder tiene éxito, el jugador defensor toma la carta superior de su Life Area y la añade a su mano. Si esa carta tiene un Trigger, puede elegir activarlo siguiendo el texto de la carta. Si no lo activa, la carta se queda en su mano.</p>
+</section>
+<section id="defensa"><h2>10. Cómo defenderte: Counter, Blocker y Trigger</h2>
+<div class="grid">
+<div class="card"><span class="tag">Counter</span><h3>Counter desde la mano</h3><p>Durante el Counter Step puedes descartar cartas de tu mano que tengan valor Counter para aumentar el poder del objetivo de la batalla. El valor se suma al poder para esa batalla.</p></div>
+<div class="card"><span class="tag">Blocker</span><h3>Bloqueador</h3><p>Un Character con [Blocker] puede descansar para convertirse en el nuevo objetivo del ataque, siguiendo el momento y las condiciones indicadas por la regla y el efecto.</p></div>
+<div class="card"><span class="tag">Counter Event</span><h3>Evento de defensa</h3><p>Un Event con [Counter] puede activarse durante el Counter Step si puedes pagar su coste y cumplir sus condiciones. Después resuelve el efecto impreso.</p></div>
+<div class="card"><span class="tag">Trigger</span><h3>Efecto de Vida</h3><p>Cuando una carta llega a tu mano desde Vida por daño, puedes activar su Trigger si tiene uno. Sigue exactamente el texto; algunos Triggers permiten jugar cartas o aplicar efectos sin pagar el coste normal.</p></div>
+</div>
+<div class="callout note"><strong>Cuida tu mano:</strong> descartar cartas para defenderte reduce tus opciones futuras. No necesitas defender cada ataque; evalúa qué ataques son realmente peligrosos y qué cartas necesitas conservar.</div>
+</section>
+<section id="efectos"><h2>11. Efectos y palabras clave</h2>
+<p>Los efectos suelen incluir una etiqueta que indica cuándo pueden utilizarse. Lee el texto completo y respeta los costes, objetivos y límites de uso.</p>
+<table><thead><tr><th>Texto</th><th>Significado general</th></tr></thead><tbody>
+<tr><td>[On Your Turn]</td><td>El efecto se aplica o puede activarse durante tu turno, según su redacción.</td></tr>
+<tr><td>[On Your Opponent's Turn]</td><td>El efecto funciona o puede activarse durante el turno rival.</td></tr>
+<tr><td>[When Attacking]</td><td>Se activa cuando la carta declara un ataque, respetando las condiciones del efecto.</td></tr>
+<tr><td>[On K.O.]</td><td>Se relaciona con el momento en que la carta queda K.O.</td></tr>
+<tr><td>[On Play]</td><td>Se activa cuando la carta entra en juego desde una zona indicada por la regla.</td></tr>
+<tr><td>[Main]</td><td>Puede activarse durante tu Main Phase si cumples las condiciones.</td></tr>
+<tr><td>[Counter]</td><td>Puede utilizarse durante el Counter Step de una batalla rival.</td></tr>
+<tr><td>[Rush]</td><td>Permite atacar en el turno en que la carta entra en juego, según las condiciones del efecto.</td></tr>
+<tr><td>[Blocker]</td><td>Permite redirigir un ataque hacia ese personaje al activarse correctamente.</td></tr>
+<tr><td>[Double Attack]</td><td>Cuando ataca al Líder y el ataque tiene éxito, causa dos daños de Vida en vez de uno.</td></tr>
+<tr><td>[Banish]</td><td>El daño de Vida causado por el ataque se envía al Trash en lugar de añadirse a la mano, según la regla del efecto.</td></tr>
+</tbody></table>
+<div class="callout warning"><strong>La redacción exacta importa.</strong> Esta tabla es una introducción, no sustituye las reglas completas. Palabras como “up to”, “then”, “instead” y los costes escritos en la carta pueden cambiar la resolución.</div>
+</section>
+<section id="colores"><h2>12. Los seis colores y sus estilos</h2>
+<p>Los colores orientan la identidad de las cartas, pero no son reglas rígidas. Cada expansión puede introducir nuevas formas de jugar y combinar mecánicas.</p>
+<div class="colors">
+<div class="color red"><h3>Rojo</h3><p>Presión, ataques agresivos y cambios de poder.</p></div>
+<div class="color green"><h3>Verde</h3><p>Descansar y volver a activar cartas; control del ritmo del campo.</p></div>
+<div class="color blue"><h3>Azul</h3><p>Manipulación de la mano, mazo y recursos del rival.</p></div>
+<div class="color purple"><h3>Morado</h3><p>Gestión de DON!!, costes y aceleración de recursos.</p></div>
+<div class="color black"><h3>Negro</h3><p>Reducción de coste, control y eliminación de personajes.</p></div>
+<div class="color yellow"><h3>Amarillo</h3><p>Interacción con Vida, Triggers y cambios de riesgo.</p></div>
+</div>
+<p>Un Líder de dos colores puede incluir cartas de cualquiera de esos colores. No puedes añadir un tercer color que tu Líder no permita, salvo una excepción expresa de una carta o regla.</p>
+</section>
+<section id="estrategia"><h2>13. Cómo construir tu primera estrategia</h2>
+<h3>Define cómo quieres ganar</h3><p>Antes de elegir cartas, decide si tu plan será atacar rápido, controlar el campo, proteger tu Vida, generar ventaja de cartas o desarrollar personajes de gran coste.</p>
+<h3>Equilibra tus costes</h3><p>Un mazo lleno de cartas caras puede quedarse sin jugadas al principio. Uno lleno de cartas pequeñas puede perder fuerza más adelante. Distribuye los costes para que tengas acciones útiles en distintos turnos.</p>
+<h3>Incluye defensa suficiente</h3><p>Las cartas con Counter ayudan a proteger al Líder y a tus personajes. No construyas el mazo pensando únicamente en atacar: también necesitas responder a las amenazas del rival.</p>
+<h3>Prueba y ajusta</h3><p>Después de varias partidas, anota qué cartas se quedan demasiado tiempo en la mano, cuáles no puedes jugar por falta de DON!! y qué amenazas te cuesta responder. Cambia pocas cartas cada vez para saber qué mejora el mazo.</p>
+</section>
+<section id="ejemplo"><h2>14. Ejemplo sencillo de un turno</h2>
+<p>Imagina que eres el segundo jugador y comienza tu primer turno:</p>
+<div class="example"><strong>1. Refresh:</strong> activa tus cartas descansadas y devuelve DON!! asignados a tu Cost Area descansados.<br><br><strong>2. Draw:</strong> robas una carta.<br><br><strong>3. DON!!:</strong> colocas dos DON!! activos en tu Cost Area.<br><br><strong>4. Main:</strong> puedes descansar DON!! para jugar un Character, asignar DON!! a tu Líder para aumentar su poder y declarar ataques.<br><br><strong>5. End:</strong> resuelves los efectos de final de turno y pasas el turno.</div>
+<p>La decisión importante es el orden. Por ejemplo, puedes atacar antes de gastar tus DON!! en un personaje, o jugar primero una carta cuyo efecto te ayude a decidir qué ataque realizar. No existe una secuencia obligatoria única dentro de la Main Phase.</p>
+</section>
+<section id="errores"><h2>15. Errores frecuentes de principiantes</h2>
+<ul>
+<li>Olvidar que el mazo principal tiene exactamente 50 cartas y el DON!! Deck exactamente 10.</li>
+<li>Incluir cartas de colores que el Líder no permite.</li>
+<li>Olvidar que el primer jugador no roba en su primer turno y solo recibe un DON!!.</li>
+<li>Usar DON!! descansados para pagar otro coste.</li>
+<li>Olvidar que los DON!! asignados regresan descansados durante Refresh.</li>
+<li>Atacar a un Character activo cuando las reglas exigen elegir un objetivo legal.</li>
+<li>Olvidar que un ataque al Líder exitoso mueve una carta de Vida a la mano, donde podría tener Trigger.</li>
+<li>Descartar Counter sin calcular cuánto poder necesitas para superar el ataque.</li>
+<li>Activar un efecto fuera de la ventana indicada o sin pagar su coste.</li>
+<li>Ignorar el límite de cinco Characters o el límite de una Stage propia.</li>
+</ul>
+</section>
+<section id="glosario"><h2>16. Glosario rápido</h2>
+<table><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody>
+<tr><td>Active</td><td>Posición vertical; la carta está disponible para realizar acciones que requieran estar activa.</td></tr>
+<tr><td>Rested</td><td>Posición horizontal; la carta ha sido utilizada o descansada.</td></tr>
+<tr><td>K.O.</td><td>Estado en el que un Character es eliminado por un efecto o una batalla según las reglas.</td></tr>
+<tr><td>Cost</td><td>Cantidad de DON!! que se debe descansar para pagar un coste.</td></tr>
+<tr><td>Power</td><td>Valor que se compara durante una batalla.</td></tr>
+<tr><td>Life</td><td>Cartas boca abajo que protegen al Líder; se añaden a la mano cuando el Líder recibe daño.</td></tr>
+<tr><td>Trash</td><td>Zona donde se colocan cartas descartadas, K.O. o utilizadas cuando corresponde.</td></tr>
+<tr><td>DON!! x1</td><td>Indica una condición o coste relacionado con una carta DON!!, según el texto de la carta.</td></tr>
+<tr><td>Play</td><td>Jugar una carta desde una zona permitida al campo.</td></tr>
+<tr><td>Activate</td><td>Activar un efecto o carta siguiendo sus condiciones.</td></tr>
+<tr><td>Trigger</td><td>Efecto opcional que puede activarse cuando una carta con Trigger llega a la mano desde Vida por daño.</td></tr>
+</tbody></table>
+</section>
+<section id="referencias"><h2>Reglas oficiales y recursos para seguir aprendiendo</h2>
+<p>Esta guía es material introductorio. Para resolver dudas específicas, consulta siempre los documentos oficiales más recientes y el texto de las cartas.</p>
+<ul class="source-list">
+<li><a href="https://en.onepiece-cardgame.com/play-guide/" target="_blank" rel="noopener">Play Guide oficial de Bandai</a> — tablero, preparación, cartas y flujo básico del juego.</li>
+<li><a href="https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf" target="_blank" rel="noopener">Comprehensive Rules oficial (PDF)</a> — reglas detalladas y procedimientos completos.</li>
+<li><a href="https://en.onepiece-cardgame.com/rules/" target="_blank" rel="noopener">Reglas y documentos oficiales</a> — recursos, actualizaciones y documentos de juego.</li>
+<li><a href="https://www.youtube.com/watch?v=s8s7vSSb8Tk" target="_blank" rel="noopener">Tutorial oficial de Bandai en YouTube</a> — demostración de preparación, turnos, ataques, Blocker, Trigger y Counter.</li>
+</ul>
+<div class="callout note"><strong>Nota sobre actualizaciones:</strong> las reglas y cartas pueden recibir revisiones. Antes de un torneo, comprueba los documentos oficiales vigentes, las restricciones de cartas y las reglas del evento.</div>
+</section>
+<section id="preguntas" class="quiz-section">
+<h2>17. Evaluación: pon a prueba lo aprendido</h2>
+<p class="quiz-intro">Ahora te toca demostrar lo que aprendiste. Responde las preguntas una por una. No verás la solución hasta que compruebes tu respuesta. Al terminar, recibirás tu puntuación y podrás revisar los temas que necesitas repasar.</p>
+<div id="quizApp" class="quiz-shell">
+  <div class="quiz-heading">
+    <div><span class="quiz-eyebrow">EXAMEN DE APRENDIZAJE</span><h3>¿Cuánto sabes de One Piece Card Game?</h3></div>
+    <span class="quiz-total">22 preguntas</span>
+  </div>
+  <div class="quiz-status">
+    <span id="quizCounter">Pregunta 1 de 22</span>
+    <span id="quizScore">Aciertos: 0</span>
+  </div>
+  <div class="quiz-progress" role="progressbar" aria-label="Progreso del examen" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0"><div id="quizProgressBar"></div></div>
+  <div id="quizQuestionPanel">
+    <figure class="quiz-visual" id="quizVisual" aria-label="Ilustración relacionada con la pregunta"></figure>
+    <div class="quiz-question-label">PREGUNTA</div>
+    <h3 id="quizQuestionText" class="quiz-question-text"></h3>
+    <div id="quizOptions" class="quiz-options" role="group" aria-label="Opciones de respuesta"></div>
+    <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
+    <div class="quiz-controls">
+      <button type="button" id="quizCheck" disabled>Comprobar respuesta</button>
+      <button type="button" id="quizNext" hidden>Siguiente pregunta</button>
+    </div>
+  </div>
+  <div id="quizResult" class="quiz-result" hidden aria-live="polite">
+    <span class="quiz-eyebrow">RESULTADO FINAL</span>
+    <div class="quiz-final-score"><strong id="quizFinalNumber">0/22</strong><span id="quizFinalPercent">0 %</span></div>
+    <h3 id="quizFinalTitle"></h3>
+    <p id="quizFinalMessage"></p>
+    <div id="quizReview" class="quiz-review"></div>
+    <button type="button" id="quizRestart">Volver a realizar el examen</button>
+  </div>
+</div>
+<p class="quiz-note"><strong>Recomendación:</strong> intenta responder sin volver a consultar los capítulos. Si fallas alguna pregunta, revisa la explicación y vuelve al capítulo correspondiente antes de repetir el examen.</p>
+</section>
+</main></div>
+<footer class="footer">ONE PIECE CARD GAME · Guía de aprendizaje para principiantes<br>Material educativo independiente. One Piece Card Game y sus elementos pertenecen a sus respectivos titulares. No es una publicación oficial de Bandai.</footer>
+
+<script>
+(() => {
+  const questions = [
+    {q:'¿Qué necesitas para jugar una partida estándar?',o:['1 Líder, 50 cartas en el mazo principal y 10 cartas DON!!','1 Líder, 40 cartas en el mazo principal y 10 cartas DON!!','2 Líderes, 50 cartas en el mazo principal y 10 cartas DON!!','1 Líder, 50 cartas en el mazo principal y 5 cartas DON!!'],a:0,e:'La preparación estándar utiliza exactamente 1 Líder, un mazo principal de 50 cartas y un mazo DON!! separado de 10 cartas.'},
+    {q:'¿Qué tipos de cartas componen el mazo principal de 50 cartas?',o:['Leader, DON!! y Stage','Character, Event y Stage','Character, Leader y DON!!','Event, Leader y DON!!'],a:1,e:'El mazo principal contiene Characters, Events y Stages. El Líder se prepara aparte y las cartas DON!! pertenecen a otro mazo.'},
+    {q:'¿Qué determina los colores permitidos en tu mazo?',o:['El color de tus cartas Stage','El color de la primera carta que robes','Los colores indicados en tu carta Leader','El color de la carta DON!!'],a:2,e:'Solo puedes incluir cartas cuyos colores estén permitidos por tu Líder, respetando también las demás reglas de construcción.'},
+    {q:'Como regla general, ¿cuántas copias del mismo número de carta puedes incluir?',o:['2 copias','3 copias','5 copias','4 copias'],a:3,e:'El límite general es de 4 copias del mismo número de carta. Algunas reglas o efectos de construcción pueden establecer excepciones.'},
+    {q:'¿Cuántas cartas robas para formar tu mano inicial?',o:['5 cartas','4 cartas','6 cartas','7 cartas'],a:0,e:'Cada jugador roba 5 cartas para su mano inicial antes de decidir si realiza un mulligan.'},
+    {q:'Si decides hacer mulligan, ¿qué debes hacer?',o:['Devolver solo una carta y robar dos','Devolver toda tu mano, barajar y robar cinco cartas; solo una vez','Enviar toda tu mano al Trash y robar siete','Conservar la mano y robar cinco cartas adicionales'],a:1,e:'El mulligan permite devolver todas las cartas de tu mano al mazo, barajar y robar cinco nuevas. Puedes hacerlo una sola vez.'},
+    {q:'Durante su primer turno, ¿qué hace el jugador que empieza en la Draw Phase?',o:['Roba dos cartas','Roba una carta y descarta otra','No roba carta','Roba una carta de DON!!'],a:2,e:'El jugador que comienza la partida no roba carta durante la Draw Phase de su primer turno.'},
+    {q:'¿Cuántas cartas DON!! coloca el jugador que empieza durante su primer turno?',o:['Dos','Tres','Ninguna','Una'],a:3,e:'Durante su primer turno, el jugador inicial coloca solo 1 DON!! en lugar de los 2 habituales.'},
+    {q:'¿Cuál es el orden correcto de las cinco fases del turno?',o:['Refresh, Draw, DON!!, Main y End','Draw, Refresh, Main, DON!! y End','Refresh, DON!!, Draw, End y Main','Main, Draw, DON!!, Refresh y End'],a:0,e:'El turno sigue este orden: Refresh Phase, Draw Phase, DON!! Phase, Main Phase y End Phase.'},
+    {q:'¿Qué ocurre en la Refresh Phase?',o:['Se roban cinco cartas nuevas','Se activan las cartas descansadas y los DON!! asignados regresan descansados al Cost Area','Se colocan dos cartas DON!! nuevas desde el mazo principal','Se descartan todas las cartas de la mano'],a:1,e:'En Refresh se activan las cartas descansadas. Los DON!! que estaban asignados a Líderes o Characters regresan al Cost Area en posición descansada.'},
+    {q:'En una DON!! Phase normal, ¿cuántas cartas DON!! colocas en el Cost Area?',o:['Una','Tres','Dos','Cuatro'],a:2,e:'Normalmente colocas 2 DON!! activos en el Cost Area. Recuerda la excepción del primer turno del jugador inicial, que coloca solo uno.'},
+    {q:'¿Cómo pagas el coste de un Character o Stage?',o:['Descartando cartas de tu mano','Descansando DON!! que ya están asignados a tu Líder','Enviando una carta de Vida al Trash','Descansando DON!! activos de tu Cost Area según el coste'],a:3,e:'Para pagar un coste, descansas en tu Cost Area tantos DON!! activos como indique la carta.'},
+    {q:'¿Cuánto poder gana un Líder o Character por cada DON!! que le asignas?',o:['+1000 de poder durante tu turno','+500 de poder durante toda la partida','+2000 de poder durante el turno rival','+1000 de poder de forma permanente'],a:0,e:'Cada DON!! asignado aporta normalmente +1000 de poder durante tu turno. Ese aumento no es permanente.'},
+    {q:'¿Qué sucede con los DON!! asignados cuando comienza tu siguiente Refresh Phase?',o:['Se envían al Trash','Regresan al Cost Area descansados','Se barajan dentro del DON!! Deck','Permanecen asignados hasta el final de la partida'],a:1,e:'Los DON!! asignados regresan al Cost Area descansados al comenzar la Refresh Phase. Tendrás que esperar a que se activen para volver a usarlos.'},
+    {q:'¿Qué debes hacer para declarar un ataque con tu Líder o un Character?',o:['Enviar la carta al Trash','Pagar un DON!! adicional obligatoriamente','Descansar la carta atacante que esté activa','Devolver la carta a tu mano'],a:2,e:'Para atacar, descansas tu Líder activo o uno de tus Characters activos y declaras un objetivo legal.'},
+    {q:'¿A cuáles objetivos puedes atacar normalmente?',o:['Cualquier Character rival, esté activo o descansado','Solo al Líder rival','Solo a Characters activos del rival','Al Líder rival o a un Character rival descansado'],a:3,e:'Los objetivos normales son el Líder del rival o uno de sus Characters que ya esté descansado.'},
+    {q:'¿Puede atacar un Character durante el mismo turno en que entra al campo?',o:['Normalmente no; necesita Rush u otro efecto que lo permita','Sí, siempre que tenga 5000 de poder','Sí, pero solo si el rival tiene Vida','No puede atacar nunca'],a:0,e:'Un Character recién jugado normalmente no puede atacar ese turno. [Rush] u otro efecto aplicable puede permitirlo.'},
+    {q:'¿Para qué sirve el valor Counter de una carta Character?',o:['Para reducir el coste de jugarla','Para aumentar el poder de tu carta defendida durante esa batalla, usando la carta desde tu mano','Para recuperar una carta del Trash','Para activar el Trigger de cualquier carta'],a:1,e:'Durante el Counter Step puedes usar una carta Character con Counter desde tu mano para aumentar el poder de tu Líder o Character que está defendiendo esa batalla.'},
+    {q:'¿Cómo funciona una carta con [Blocker]?',o:['Aumenta el poder de todos tus Characters','Cancela automáticamente cualquier efecto rival','Puede descansar para convertirse en el nuevo objetivo del ataque','Permite atacar dos veces en el mismo turno'],a:2,e:'Durante el Block Step, un Blocker puede descansar para redirigir hacia sí el ataque, siempre que cumpla las condiciones.'},
+    {q:'Cuando recibes daño de Vida y la carta superior tiene [Trigger], ¿qué puedes hacer?',o:['Debes enviarla siempre al Trash','Debes jugarla obligatoriamente','Puedes barajarla de nuevo en el mazo','Puedes revelar la carta y activar su Trigger, o añadirla a tu mano sin activarlo'],a:3,e:'Activar un Trigger es opcional. Puedes revelar la carta y resolver el efecto indicado; si no lo haces, añades la carta a tu mano.'},
+    {q:'Si tu zona de Vida está vacía, ¿cuándo pierdes por daño?',o:['Cuando tu Líder recibe un ataque que le causa daño','En cuanto tu zona de Vida llega a cero, aunque no recibas otro ataque','Cuando juegas tu último Character','Al terminar tu siguiente turno'],a:0,e:'Tener cero cartas de Vida no provoca por sí solo la derrota. Pierdes cuando tu Líder recibe daño mientras ya no tienes cartas en Vida.'},
+    {q:'¿Qué ocurre si tu mazo principal se queda sin cartas y debes robar?',o:['No ocurre nada; sigues jugando normalmente','Pierdes la partida','Robas una carta del DON!! Deck','Barajas el Trash para formar un mazo nuevo'],a:1,e:'Llegar a cero cartas en el mazo es una condición de derrota: si tu mazo se agota, pierdes la partida.'}
+  ];
+
+  const quizVisuals = [
+    {caption:'Componentes de una partida',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Líder, mazo principal y mazo DON!!"><rect width="760" height="230" rx="16" fill="#17283b"/><text x="380" y="32" fill="#f0c66e" text-anchor="middle" font-size="17" font-weight="800">PREPARA TUS COMPONENTES</text><g transform="translate(100 55)"><rect x="0" y="0" width="105" height="145" rx="10" fill="#c83e36"/><rect x="8" y="8" width="89" height="129" rx="6" fill="#f8e7d4"/><circle cx="52" cy="54" r="26" fill="#e5b85c"/><text x="52" y="106" text-anchor="middle" fill="#17283b" font-size="14" font-weight="800">LÍDER</text><text x="52" y="124" text-anchor="middle" fill="#17283b" font-size="11">1 carta</text></g><g transform="translate(310 57)"><rect x="0" y="8" width="94" height="132" rx="8" fill="#e5b85c"/><rect x="10" y="0" width="94" height="132" rx="8" fill="#f6f1e8" stroke="#c8bda9" stroke-width="2"/><path d="M24 22h66M24 34h66M24 46h66" stroke="#c83e36" stroke-width="5"/><text x="57" y="86" text-anchor="middle" fill="#17283b" font-size="14" font-weight="800">MAZO</text><text x="57" y="106" text-anchor="middle" fill="#17283b" font-size="13">50 cartas</text></g><g transform="translate(545 65)"><g fill="#e5b85c" stroke="#fff1c9" stroke-width="2">${Array.from({length:5},(_,i)=>`<rect x="${i*8}" y="${i*5}" width="62" height="90" rx="7"/>`).join('')}</g><text x="47" y="119" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">DON!!</text><text x="47" y="139" text-anchor="middle" fill="#fff" font-size="13">10 cartas</text></g></svg>`},
+    {caption:'Tipos de cartas del juego',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Cinco tipos de cartas"><rect width="760" height="230" rx="16" fill="#f2eadb"/><text x="380" y="30" fill="#17283b" text-anchor="middle" font-size="17" font-weight="800">IDENTIFICA CADA TIPO DE CARTA</text>${['LEADER','CHARACTER','EVENT','STAGE','DON!!'].map((t,i)=>`<g transform="translate(${42+i*145} 53)"><rect width="112" height="137" rx="10" fill="${['#c83e36','#28618c','#69458d','#32784b','#d4a640'][i]}"/><rect x="7" y="7" width="98" height="123" rx="6" fill="#fffaf0"/><circle cx="56" cy="49" r="25" fill="${['#c83e36','#28618c','#69458d','#32784b','#d4a640'][i]}" opacity=".85"/><text x="56" y="96" text-anchor="middle" fill="#17283b" font-size="${t==='CHARACTER'?10:12}" font-weight="900">${t}</text></g>`).join('')}</svg>`},
+    {caption:'Fases del turno',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Las cinco fases del turno"><rect width="760" height="230" rx="16" fill="#17283b"/><text x="380" y="35" fill="#f0c66e" text-anchor="middle" font-size="18" font-weight="800">ORDEN DE LAS FASES</text>${['REFRESH','DRAW','DON!!','MAIN','END'].map((t,i)=>`<g transform="translate(${28+i*147} 76)"><circle cx="55" cy="42" r="34" fill="${i===3?'#c83e36':'#e5b85c'}"/><text x="55" y="49" text-anchor="middle" fill="#17283b" font-size="${i===2?13:17}" font-weight="900">${i+1}</text><text x="55" y="105" text-anchor="middle" fill="#fff" font-size="${t==='REFRESH'?12:14}" font-weight="800">${t}</text>${i<4?'<path d="M94 42h42l-8 -7m8 7l-8 7" stroke="#f0c66e" stroke-width="3" fill="none"/>':''}</g>`).join('')}</svg>`},
+    {caption:'Cómo se utilizan las cartas DON!!',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="DON!! para pagar costes y aumentar poder"><rect width="760" height="230" rx="16" fill="#f2eadb"/><text x="380" y="32" fill="#17283b" text-anchor="middle" font-size="18" font-weight="800">DOS FORMAS DE UTILIZAR DON!!</text><g transform="translate(105 62)"><rect width="190" height="118" rx="14" fill="#fff" stroke="#d5c8b2" stroke-width="2"/><g fill="#e5b85c" stroke="#a77a27" stroke-width="2"><rect x="25" y="25" width="42" height="62" rx="6"/><rect x="74" y="25" width="42" height="62" rx="6"/></g><text x="142" y="53" text-anchor="middle" fill="#17283b" font-size="15" font-weight="800">COSTE</text><text x="142" y="74" text-anchor="middle" fill="#17283b" font-size="12">Pagar cartas</text></g><g transform="translate(465 62)"><rect width="190" height="118" rx="14" fill="#fff" stroke="#d5c8b2" stroke-width="2"/><rect x="22" y="24" width="55" height="70" rx="8" fill="#c83e36"/><text x="49" y="65" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">+1000</text><path d="M92 60h35m-10 -9 10 9 -10 9" stroke="#32784b" stroke-width="4" fill="none"/><text x="151" y="53" text-anchor="middle" fill="#17283b" font-size="15" font-weight="800">PODER</text><text x="151" y="74" text-anchor="middle" fill="#17283b" font-size="12">Asignar DON!!</text></g></svg>`},
+    {caption:'Ataque y objetivo legal',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Un atacante descansa y ataca al líder o a un personaje descansado"><rect width="760" height="230" rx="16" fill="#17283b"/><text x="380" y="31" fill="#f0c66e" text-anchor="middle" font-size="18" font-weight="800">DECLARAR UN ATAQUE</text><g transform="translate(65 62)"><rect width="135" height="120" rx="12" fill="#fff7e9"/><rect x="34" y="12" width="66" height="85" rx="8" fill="#c83e36"/><text x="67" y="52" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">TU</text><text x="67" y="69" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">CARTA</text><text x="67" y="112" text-anchor="middle" fill="#17283b" font-size="12" font-weight="800">ATACANTE</text></g><path d="M225 122h270m-18 -12 18 12 -18 12" stroke="#e5b85c" stroke-width="5" fill="none"/><g transform="translate(520 62)"><rect width="175" height="120" rx="12" fill="#fff7e9"/><rect x="14" y="13" width="65" height="84" rx="8" fill="#28618c"/><rect x="94" y="13" width="65" height="84" rx="8" fill="#32784b"/><text x="46" y="58" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">LÍDER</text><text x="126" y="48" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">CHAR.</text><text x="126" y="64" text-anchor="middle" fill="#fff" font-size="10">RESTED</text><text x="87" y="112" text-anchor="middle" fill="#17283b" font-size="12" font-weight="800">OBJETIVOS</text></g></svg>`},
+    {caption:'Defensa: Counter y Blocker',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Counter aumenta poder y Blocker redirige un ataque"><rect width="760" height="230" rx="16" fill="#f2eadb"/><text x="380" y="32" fill="#17283b" text-anchor="middle" font-size="18" font-weight="800">DOS HERRAMIENTAS DE DEFENSA</text><g transform="translate(75 62)"><rect width="260" height="120" rx="14" fill="#fff" stroke="#d5c8b2" stroke-width="2"/><rect x="20" y="20" width="65" height="80" rx="8" fill="#28618c"/><text x="52" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">+1000</text><text x="108" y="48" fill="#17283b" font-size="17" font-weight="900">COUNTER</text><text x="108" y="73" fill="#687382" font-size="13">Aumenta poder</text><text x="108" y="91" fill="#687382" font-size="13">desde tu mano</text></g><g transform="translate(425 62)"><rect width="260" height="120" rx="14" fill="#fff" stroke="#d5c8b2" stroke-width="2"/><rect x="20" y="20" width="65" height="80" rx="8" fill="#32784b"/><path d="M35 42h34m-9 -9 9 9 -9 9" stroke="#fff" stroke-width="4" fill="none"/><text x="108" y="48" fill="#17283b" font-size="17" font-weight="900">BLOCKER</text><text x="108" y="73" fill="#687382" font-size="13">Redirige el ataque</text><text x="108" y="91" fill="#687382" font-size="13">hacia ese personaje</text></g></svg>`},
+    {caption:'Vida, Trigger y derrota',svg:`<svg viewBox="0 0 760 230" role="img" aria-label="Cartas de Vida y condición de derrota"><rect width="760" height="230" rx="16" fill="#17283b"/><text x="380" y="32" fill="#f0c66e" text-anchor="middle" font-size="18" font-weight="800">VIDA Y CONDICIONES DE VICTORIA</text><g transform="translate(95 62)">${Array.from({length:4},(_,i)=>`<rect x="${i*39}" y="${i*3}" width="55" height="82" rx="6" fill="${i===3?'#e5b85c':'#f8f1e5'}" stroke="#c9bda8" stroke-width="2"/>`).join('')}<text x="70" y="113" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">VIDA</text></g><path d="M305 113h115m-12 -10 12 10 -12 10" stroke="#e5b85c" stroke-width="4" fill="none"/><g transform="translate(465 62)"><rect width="190" height="95" rx="12" fill="#fff7e9"/><text x="95" y="34" text-anchor="middle" fill="#17283b" font-size="14" font-weight="900">VIDA EN CERO</text><text x="95" y="58" text-anchor="middle" fill="#c83e36" font-size="13" font-weight="800">+ recibe daño</text><text x="95" y="78" text-anchor="middle" fill="#17283b" font-size="14" font-weight="900">DERROTA</text></g></svg>`}
+  ];
+  const visualForQuestion = [0,1,1,1,0,0,2,2,2,2,3,3,3,3,4,4,4,5,5,6,6,6];
+
+  const el = id => document.getElementById(id);
+  const counter = el('quizCounter');
+  const scoreLabel = el('quizScore');
+  const progress = el('quizProgressBar');
+  const progressTrack = progress.parentElement;
+  const questionText = el('quizQuestionText');
+  const optionsBox = el('quizOptions');
+  const feedback = el('quizFeedback');
+  const checkButton = el('quizCheck');
+  const nextButton = el('quizNext');
+  const questionPanel = el('quizQuestionPanel');
+  const resultPanel = el('quizResult');
+  let index = 0;
+  let score = 0;
+  let selected = null;
+  let answered = false;
+  const missed = [];
+
+  function renderQuestion() {
+    const item = questions[index];
+    selected = null;
+    answered = false;
+    counter.textContent = `Pregunta ${index + 1} de ${questions.length}`;
+    scoreLabel.textContent = `Aciertos: ${score}`;
+    progress.style.width = `${(index / questions.length) * 100}%`;
+    progressTrack.setAttribute('aria-valuenow', String(index));
+    questionText.textContent = item.q;
+    const visual = quizVisuals[visualForQuestion[index]];
+    el('quizVisual').innerHTML = visual.svg + `<figcaption>${visual.caption}</figcaption>`;
+    optionsBox.replaceChildren();
+    feedback.hidden = true;
+    feedback.className = 'quiz-feedback';
+    checkButton.hidden = false;
+    checkButton.disabled = true;
+    nextButton.hidden = true;
+
+    item.o.forEach((option, optionIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quiz-option';
+      button.setAttribute('aria-pressed', 'false');
+      const letter = document.createElement('span');
+      letter.className = 'quiz-letter';
+      letter.textContent = String.fromCharCode(65 + optionIndex);
+      const text = document.createElement('span');
+      text.textContent = option;
+      button.append(letter, text);
+      button.addEventListener('click', () => {
+        if (answered) return;
+        selected = optionIndex;
+        [...optionsBox.children].forEach((choice, i) => {
+          choice.classList.toggle('is-selected', i === selected);
+          choice.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
+        });
+        checkButton.disabled = false;
+      });
+      optionsBox.append(button);
+    });
+  }
+
+  checkButton.addEventListener('click', () => {
+    if (selected === null || answered) return;
+    answered = true;
+    const item = questions[index];
+    const choices = [...optionsBox.children];
+    choices.forEach((choice, i) => {
+      choice.disabled = true;
+      if (i === item.a) choice.classList.add('is-correct');
+      if (i === selected && selected !== item.a) choice.classList.add('is-wrong');
+    });
+    const isCorrect = selected === item.a;
+    if (isCorrect) {
+      score++;
+      feedback.classList.add('correct');
+      feedback.innerHTML = '<strong>¡Respuesta correcta!</strong>';
+    } else {
+      missed.push({q:item.q, chosen:item.o[selected], correct:item.o[item.a], e:item.e});
+      feedback.classList.add('incorrect');
+      feedback.innerHTML = '<strong>Esta vez no era la respuesta correcta.</strong>';
+    }
+    const explanation = document.createElement('p');
+    explanation.textContent = isCorrect ? item.e : `Respuesta correcta: ${item.o[item.a]}. ${item.e}`;
+    feedback.append(explanation);
+    feedback.hidden = false;
+    scoreLabel.textContent = `Aciertos: ${score}`;
+    checkButton.hidden = true;
+    nextButton.hidden = false;
+    nextButton.textContent = index === questions.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
+  });
+
+  nextButton.addEventListener('click', () => {
+    index++;
+    if (index < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    questionPanel.hidden = true;
+    resultPanel.hidden = false;
+    progress.style.width = '100%';
+    progressTrack.setAttribute('aria-valuenow', String(questions.length));
+    counter.textContent = 'Examen completado';
+    scoreLabel.textContent = `Aciertos: ${score}`;
+    const percent = Math.round((score / questions.length) * 100);
+    el('quizFinalNumber').textContent = `${score}/${questions.length}`;
+    el('quizFinalPercent').textContent = `${percent} %`;
+    let title, message;
+    if (score >= 20) {
+      title = 'Dominio excelente';
+      message = 'Has comprendido muy bien las reglas esenciales. Ya tienes una buena base para empezar a jugar y profundizar en estrategias.';
+    } else if (score >= 16) {
+      title = 'Muy buen trabajo';
+      message = 'Tienes una buena comprensión del juego. Repasa los errores para afianzar los detalles que todavía se te escapan.';
+    } else if (score >= 12) {
+      title = 'Vas por buen camino';
+      message = 'Reconoces varias reglas importantes, pero conviene repasar algunos capítulos antes de jugar sin ayuda.';
+    } else {
+      title = 'Necesitas repasar la guía';
+      message = 'Vuelve a estudiar las fases del turno, el uso de DON!! y las reglas de combate. Después puedes repetir el examen.';
+    }
+    el('quizFinalTitle').textContent = title;
+    el('quizFinalMessage').textContent = message;
+    const review = el('quizReview');
+    review.replaceChildren();
+    if (missed.length) {
+      const heading = document.createElement('h4');
+      heading.textContent = 'Preguntas que conviene repasar';
+      review.append(heading);
+      missed.forEach((entry, i) => {
+        const item = document.createElement('div');
+        item.className = 'quiz-review-item';
+        const q = document.createElement('strong');
+        q.textContent = `${i + 1}. ${entry.q}`;
+        const given = document.createElement('p');
+        given.textContent = `Tu respuesta: ${entry.chosen}`;
+        const correct = document.createElement('p');
+        correct.textContent = `Respuesta correcta: ${entry.correct}`;
+        const explain = document.createElement('p');
+        explain.textContent = entry.e;
+        item.append(q, given, correct, explain);
+        review.append(item);
+      });
+    } else {
+      const perfect = document.createElement('p');
+      perfect.textContent = '¡Perfecto! No fallaste ninguna pregunta.';
+      review.append(perfect);
+    }
+  }
+
+  el('quizRestart').addEventListener('click', () => {
+    index = 0;
+    score = 0;
+    missed.length = 0;
+    questionPanel.hidden = false;
+    resultPanel.hidden = true;
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body></html>

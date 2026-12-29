@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Pokémon TCG — Guía completa para aprender a jugar</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#647086;--red:#e53935;--red2:#b91c1c;--blue:#1769aa;--teal:#147d82;--line:#e3e8ef;--shadow:0 12px 35px #18243b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101827,#202d48 62%,#9f2228);color:white;padding:34px max(22px,calc((100vw - 1400px)/2));}
+header .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#ffcfcb;font-weight:800}
+header h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;margin:10px 0 14px;max-width:850px}
+header p{max-width:780px;color:#e6eaf2;margin:0}
+.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:285px minmax(0,1fr);gap:26px;padding:26px 22px}
+aside{align-self:start;position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 28px);overflow:auto}
+aside strong{display:block;margin:0 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+nav a{display:block;text-decoration:none;color:#354157;padding:8px 10px;border-radius:9px;font-size:.92rem;margin:2px 0}
+nav a:hover,nav a.active{background:#fff0ef;color:var(--red2);font-weight:700}
+.progress{height:7px;background:#edf0f4;border-radius:20px;overflow:hidden;margin:10px 0 4px}.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+main{min-width:0}.searchbox{display:flex;gap:10px;margin:0 0 20px}.searchbox input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;background:white;outline:none}.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 20px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 14px}h3{font-size:1.08rem;margin:22px 0 8px;color:#26364f}p{margin:8px 0 12px}ul,ol{padding-left:23px;margin:8px 0 14px}li{margin:5px 0}
+.lead{font-size:1.08rem;color:#43516a}.note{border-left:4px solid var(--blue);background:#eef6fc;padding:13px 16px;border-radius:8px;margin:15px 0}.warning{border-left-color:#d97706;background:#fff7e8}.tip{border-left-color:var(--teal);background:#eaf8f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.card b{display:block;margin-bottom:5px}.tag{display:inline-block;border-radius:30px;padding:3px 9px;font-size:.75rem;font-weight:800;background:#fce8e7;color:#a51d1d;margin-bottom:7px}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:4px 0 8px 43px}.steps li:before{content:counter(step);position:absolute;left:0;top:1px;background:var(--red);color:white;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6f8fb;color:#34425b}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:9px 0}summary{cursor:pointer;font-weight:750}
+.quiz-q{padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.quiz-q label{display:block;margin:6px 0;cursor:pointer}.result{font-weight:750;margin-top:12px}
+footer{max-width:1400px;margin:0 auto;padding:0 22px 35px;color:var(--muted);font-size:.88rem}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:16px}.layout aside{position:relative;top:auto;max-height:none}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}section{padding:20px}header{padding:28px 20px}}
+@media(max-width:480px){nav{grid-template-columns:1fr 1fr}section{padding:17px}table{font-size:.85rem}th,td{padding:8px}}
+
+.print-btn{margin-top:18px;border:1px solid #ffffff80;background:#fff;color:#a51d1d;border-radius:10px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer}.print-btn:hover{background:#ffe9e7}
+.guide-figure{margin:18px auto 22px;max-width:760px;text-align:center}.guide-figure img{display:block;width:100%;max-height:720px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.guide-figure figcaption{font-size:.86rem;color:var(--muted);margin-top:7px}
+@media print{body{background:#fff;font-size:11pt;color:#111}header{background:#fff!important;color:#111;padding:12mm 10mm;border-bottom:2px solid #333;print-color-adjust:exact;-webkit-print-color-adjust:exact}header p{color:#333}.layout{display:block;max-width:none;padding:0}.layout aside,.searchbox,.print-btn,footer .no-print{display:none!important}main{width:100%}section{box-shadow:none;border:0;border-radius:0;padding:8mm 4mm;margin:0;break-inside:auto;page-break-inside:auto}h2,h3{break-after:avoid;page-break-after:avoid}.guide-figure{break-inside:avoid;page-break-inside:avoid;max-width:150mm}.guide-figure img{max-height:165mm;border:0}table{break-inside:avoid}a{color:inherit;text-decoration:none}@page{size:A4;margin:12mm}}
+</style>
+
+<script id="tcg-embedded-return-deduplicator">
+(function(){
+  function hideEmbeddedReturnButton(){
+    try {
+      if (window.parent !== window) {
+        var returnButton = document.getElementById('tcg-return-home');
+        if (returnButton) {
+          returnButton.style.setProperty('display', 'none', 'important');
+          returnButton.setAttribute('aria-hidden', 'true');
+          returnButton.setAttribute('tabindex', '-1');
+        }
+      }
+    } catch (e) {}
+  }
+  // The guide button is created later in <body>, so wait until the HTML is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideEmbeddedReturnButton, { once: true });
+  } else {
+    hideEmbeddedReturnButton();
+  }
+})();
+</script>
+</head>
+<body>
+<style id="tcg-return-style">#tcg-return-home{position:fixed;z-index:10000;top:12px;left:12px;background:#e9c477;color:#211b0e;border:1px solid #b99a4d;border-radius:10px;padding:10px 14px;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #0005;cursor:pointer}#tcg-return-home:hover{filter:brightness(1.08)}@media print{#tcg-return-home{display:none!important}}</style>
+<button id="tcg-return-home" type="button" aria-label="Volver a la página de inicio">← Volver a La Casa del TCG</button>
+<script id="tcg-return-script">document.getElementById('tcg-return-home').addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage('tcg-guide-return-home','*');}else{window.location.href='../La_Casa_del_TCG.html';}});</script>
+
+<header>
+ <div class="eyebrow">Manual de aprendizaje · JCC Pokémon</div>
+ <button class="print-btn" onclick="window.print()" type="button">Imprimir / Guardar como PDF</button>
+ <h1>Aprende a jugar Pokémon TCG</h1>
+ <p>Una guía de estudio que reúne la Guía de Inicio Rápido y la Guía de Reglas de Academia de Combate (edición 2024). Desde preparar la mesa hasta las reglas especiales y el final de la partida.</p>
+</header>
+<div class="layout">
+<aside>
+ <strong>Contenido de la guía</strong>
+ <div class="progress"><span id="progressBar"></span></div><small id="progressText">0 % leído</small>
+ <nav id="menu">
+  <a href="#objetivo">01 · Objetivo del juego</a><a href="#mesa">02 · La mesa y sus zonas</a>
+  <a href="#cartas">03 · Tipos de cartas</a><a href="#partida">04 · Preparar la partida</a>
+  <a href="#turno">05 · Estructura del turno</a><a href="#acciones">06 · Acciones del turno</a>
+  <a href="#ataque">07 · Cómo atacar y calcular daño</a><a href="#evolucion">08 · Evolución</a>
+  <a href="#habilidades">09 · Habilidades y chequeo</a><a href="#especiales">10 · Condiciones especiales</a>
+  <a href="#pokemon-especiales">11 · Pokémon con reglas especiales</a><a href="#regionales">12 · Formas regionales y Zona Perdida</a>
+  <a href="#victoria">13 · Cómo ganar</a><a href="#resumen">14 · Resumen de referencia</a><a href="#prueba">15 · Comprueba lo aprendido</a>
+  </nav>
+</aside>
+<main>
+ <div class="searchbox"><input id="search" type="search" placeholder="Buscar en la guía: Energía, Banca, Dormido..." aria-label="Buscar en la guía"></div>
+ <section id="objetivo">
+  <h2>01. Objetivo del juego</h2>
+  <p class="lead">Tú y tu rival sois Entrenadores Pokémon. Cada uno utiliza una baraja para combatir con sus Pokémon y conseguir cartas de Premio.</p>
+  <p>El objetivo habitual es conseguir tus <b>6 cartas de Premio</b>. También puedes ganar si dejas Fuera de Combate a todos los Pokémon que tenga tu rival en juego o si tu rival no puede robar una carta al comenzar su turno.</p>
+  <div class="grid">
+   <div class="card"><span class="tag">Objetivo principal</span><b>Conseguir 6 Premios</b>Cuando debilitas a un Pokémon rival, tomas las cartas de Premio que correspondan.</div>
+   <div class="card"><span class="tag">Victoria alternativa</span><b>Sin Pokémon en juego</b>Si el rival se queda sin Pokémon en juego, ganas.</div>
+   <div class="card"><span class="tag">Victoria alternativa</span><b>Sin cartas para robar</b>Si al comenzar su turno el rival no tiene cartas en su baraja, ganas.</div>
+  </div>
+  <div class="note">La Guía de Inicio Rápido lo presenta como dejar Fuera de Combate a seis Pokémon; la Guía de Reglas 2024 precisa que la condición normal es conseguir las seis cartas de Premio. No son necesariamente seis Pokémon, porque algunos conceden más de un Premio.</div>
+ </section>
+ <section id="mesa">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/mesa.jpg" alt="Esquema de las zonas de juego y disposición del tapete." loading="lazy"><figcaption>Esquema de las zonas de juego y disposición del tapete. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>02. La mesa y sus zonas</h2>
+  <p>El tapete organiza las cartas y permite saber qué está ocurriendo durante la partida.</p>
+  <div class="grid">
+   <div class="card"><b>Puesto Activo</b>Espacio central donde colocas el Pokémon que combate y ataca. Cada jugador tiene uno.</div>
+   <div class="card"><b>Banca</b>Zona para tus otros Pokémon. Puede contener hasta cinco Pokémon.</div>
+   <div class="card"><b>Baraja</b>Tu mazo boca abajo. Robas de aquí al comienzo de cada turno.</div>
+   <div class="card"><b>Cartas de Premio</b>Seis cartas separadas al preparar la partida. Se toman al dejar Fuera de Combate Pokémon rivales.</div>
+   <div class="card"><b>Pila de descartes</b>Zona donde van las cartas descartadas y los Pokémon que quedan Fuera de Combate.</div>
+   <div class="card"><b>Zona Perdida</b>Zona separada para cartas que ciertos efectos retiran de la partida. No regresan a jugarse normalmente.</div>
+  </div>
+  <p><b>Pokémon Activo:</b> es el que está en el Puesto Activo. <b>Pokémon Defensor:</b> es el Pokémon que ocupa el Puesto Activo del rival y normalmente recibe tus ataques.</p>
+ </section>
+ <section id="cartas">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/cartas.jpg" alt="Ejemplos visuales de cartas Pokémon y sus elementos." loading="lazy"><figcaption>Ejemplos visuales de cartas Pokémon y sus elementos. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>03. Tipos de cartas</h2>
+  <p>La Guía de Reglas distingue tres familias principales: Pokémon, Energía y Entrenador.</p>
+  <h3>Cartas de Pokémon</h3>
+  <p>Representan los Pokémon que colocas en el Puesto Activo o en la Banca. En una carta pueden aparecer:</p>
+  <ul><li><b>Nombre y fase:</b> indica el Pokémon y si es Básico, Fase 1 o Fase 2.</li><li><b>PS (Puntos de Salud):</b> cantidad de daño que puede soportar antes de quedar Fuera de Combate.</li><li><b>Tipo:</b> identifica su tipo de Pokémon.</li><li><b>Ataques:</b> muestran el coste de Energía, nombre, daño y efectos.</li><li><b>Habilidad:</b> efecto especial que no es un ataque.</li><li><b>Debilidad, Resistencia y Coste de Retirada:</b> aparecen en la zona inferior de la carta.</li></ul>
+  <h3>Cartas de Energía</h3>
+  <p>Proporcionan la Energía necesaria para utilizar ataques. Se unen debajo de un Pokémon Activo o de la Banca y normalmente permanecen unidas después de atacar. Se descartan al retirar al Pokémon cuando su coste así lo exige.</p>
+  <ul><li><b>Energía Básica:</b> proporciona un tipo específico.</li><li><b>Energía Especial:</b> además de proporcionar Energía, puede tener efectos o reglas adicionales descritos en su propio texto.</li><li><b>Energía Incolora:</b> el símbolo incoloro del coste de un ataque puede pagarse con cualquier tipo de Energía.</li></ul>
+  <h3>Cartas de Entrenador</h3>
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/entrenadores.jpg" alt="Ejemplos de cartas de Entrenador" loading="lazy"><figcaption>Ejemplos de cartas de Entrenador: Objeto, Partidario y otras categorías.</figcaption></figure>
+  <div class="grid">
+   <div class="card"><b>Objeto</b>Se juega durante tu turno; puedes jugar tantos como quieras antes de atacar. Después, normalmente se descarta.</div>
+   <div class="card"><b>Partidario</b>Ayuda durante el turno. Solo puedes jugar uno por turno; el jugador que empieza no puede jugarlo en su primer turno.</div>
+   <div class="card"><b>Herramienta Pokémon</b>Se une a un Pokémon y le proporciona un efecto. Cada Pokémon puede tener una herramienta unida. No se retira salvo que un efecto lo permita; si el Pokémon queda Fuera de Combate, la herramienta va a descartes.</div>
+   <div class="card"><b>Estadio</b>Permanece en juego y afecta a ambos jugadores. Solo puede haber uno en juego y cada jugador puede jugar como máximo uno por turno. Al entrar uno nuevo, el anterior se descarta.</div>
+  </div>
+ </section>
+ <section id="partida">
+  <h2>04. Preparar la partida</h2>
+  <ol class="steps">
+   <li>Saluda a tu rival y baraja tu baraja.</li>
+   <li>Lanza una moneda. Quien gane decide quién empieza.</li>
+   <li>Roba las siete primeras cartas y comprueba si tienes al menos un Pokémon Básico.</li>
+   <li>Coloca un Pokémon Básico boca abajo en el Puesto Activo.</li>
+   <li>Puedes colocar hasta cinco Pokémon Básicos adicionales boca abajo en tu Banca.</li>
+   <li>Separa las seis primeras cartas de tu baraja, boca abajo, como cartas de Premio.</li>
+   <li>Cuando ambos jugadores estén listos, revelad los Pokémon del Puesto Activo y de la Banca. Comienza la partida.</li>
+  </ol>
+  <h3>Mulligan: cuando no tienes Pokémon Básico</h3>
+  <p>Si tus siete cartas iniciales no contienen ningún Pokémon Básico, enseña tu mano al rival, devuélvela a la baraja, baraja y roba siete cartas nuevas. Repite hasta obtener un Pokémon Básico. Después de que consigas uno, el rival puede robar una carta adicional por cada vez que tú tuviste que repetir la mano.</p>
+  <div class="note warning"><b>Primer turno:</b> el jugador que empieza no puede atacar ni jugar una carta de Partidario durante su primer turno. Ningún jugador puede evolucionar Pokémon durante su primer turno. Tampoco se puede evolucionar un Pokémon que acaba de entrar en juego ese mismo turno.</div>
+ </section>
+ <section id="turno">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/turno.jpg" alt="Ejemplo visual de las acciones y fases del turno." loading="lazy"><figcaption>Ejemplo visual de las acciones y fases del turno. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>05. Estructura del turno</h2>
+  <ol class="steps">
+   <li><b>Roba una carta.</b> Es lo primero que haces al comenzar tu turno. Si no puedes robar porque tu baraja está vacía, pierdes.</li>
+   <li><b>Realiza tus acciones.</b> Puedes colocar Básicos en la Banca, evolucionar, unir una Energía, jugar Entrenadores, retirar al Activo y utilizar habilidades, respetando los límites de cada acción.</li>
+   <li><b>Ataca y termina tu turno.</b> Atacar es lo último que haces en tu turno. Después se realiza el Chequeo Pokémon y comienza el turno rival.</li>
+  </ol>
+  <div class="note tip"><b>Orden de las acciones:</b> la lista de la Guía de Inicio Rápido sirve como recordatorio de las acciones habituales. La Guía de Reglas 2024 aclara que las acciones del segundo paso pueden hacerse en cualquier orden; el ataque sigue siendo el final del turno.</div>
+ </section>
+ <section id="acciones">
+  <h2>06. Acciones del turno</h2>
+  <h3>1. Robar una carta</h3><p>Roba una carta de la parte superior de tu baraja al comienzo de cada turno. Si no quedan cartas cuando debes robar, la partida termina a favor del rival.</p>
+  <h3>2. Poner Pokémon Básicos en la Banca</h3><p>Puedes bajar de tu mano todos los Pokémon Básicos que quieras, siempre que no superes el límite de cinco Pokémon en la Banca. Debes tener un Pokémon en el Puesto Activo para continuar normalmente la partida.</p>
+  <h3>3. Unir una Energía</h3><p>Una vez por turno, puedes unir una carta de Energía de tu mano a uno de tus Pokémon en juego: Activo o en Banca. La Energía ayuda a pagar el coste de los ataques. El símbolo incoloro acepta cualquier tipo de Energía.</p>
+  <h3>4. Retirar al Pokémon Activo</h3><p>Una vez por turno, puedes cambiar tu Pokémon Activo por uno de la Banca. Descarta del Activo una Energía por cada símbolo de Energía de su Coste de Retirada. Si no tiene coste, puedes retirarlo sin descartar Energía.</p>
+  <p>Al cambiar los Pokémon, ambos conservan sus contadores de daño y sus cartas unidas. El Pokémon que pasa a la Banca se recupera de las Condiciones Especiales y de los efectos de ataques. El nuevo Activo todavía puede atacar ese turno, si no has atacado ya.</p>
+  <h3>5. Evolucionar Pokémon</h3><p>Coloca la carta de evolución correspondiente sobre el Pokémon que ya está en juego. No puedes evolucionar un Pokémon en el mismo turno en que entró en juego, ni durante el primer turno. Las cartas unidas y los contadores de daño permanecen; las Condiciones Especiales y los efectos de ataques terminan. El Pokémon evolucionado no puede utilizar los ataques ni las habilidades de su evolución anterior.</p>
+  <h3>6. Jugar Entrenadores</h3><p>Lee el texto y cumple las instrucciones. Puedes jugar tantos Objetos como quieras, pero solo un Partidario y un Estadio por turno. El jugador que empieza no puede jugar Partidario en su primer turno. Objetos y Partidarios suelen ir a descartes; los Estadios permanecen en juego.</p>
+  <h3>7. Utilizar habilidades</h3><p>Las habilidades no son ataques. Cada una tiene sus propias condiciones y momento de uso. Algunas se activan, otras funcionan automáticamente o cuando se cumple una condición. Puedes usar habilidades de Pokémon Activos y de la Banca, y anunciar su uso al rival. Usar una habilidad no impide atacar.</p>
+ </section>
+ <section id="ataque">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/ataque.jpg" alt="Ejemplo de ataque y aplicación de daño durante la partida." loading="lazy"><figcaption>Ejemplo de ataque y aplicación de daño durante la partida. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>07. Cómo atacar y calcular daño</h2>
+  <p>El Pokémon Activo ataca al Pokémon Activo rival. Antes de anunciar el ataque, comprueba que tienes la cantidad y los tipos de Energía requeridos.</p>
+  <ol class="steps">
+   <li><b>Elige el ataque.</b> Verifica todos los símbolos de Energía que aparecen a la izquierda del nombre. Cada símbolo específico exige Energía de ese tipo; el símbolo incoloro admite cualquier tipo.</li>
+   <li><b>Comprueba Debilidad y Resistencia.</b> Aplica primero la Debilidad y después la Resistencia, según las reglas indicadas por la carta y el efecto correspondiente.</li>
+   <li><b>Coloca los contadores de daño.</b> El número junto al ataque indica el daño base. Cada contador de daño representa 10 puntos de daño cuando un efecto pide colocar contadores.</li>
+   <li><b>Aplica los efectos adicionales.</b> Algunos ataques no hacen daño, pero producen otros efectos. Sigue el texto del ataque y comprueba si el Pokémon rival queda Fuera de Combate.</li>
+  </ol>
+  <p>El daño permanece en el Pokémon incluso si se mueve a la Banca. Solo se elimina si un efecto lo cura. Si los contadores de daño alcanzan o superan los PS, el Pokémon queda Fuera de Combate.</p>
+  <div class="note warning"><b>Nota sobre las dos guías:</b> la Guía de Inicio Rápido indica como ejemplo que la Resistencia resta 30 puntos de daño. La Guía de Reglas 2024 explica que la Resistencia reduce el daño, pero no fija una cantidad universal en ese apartado. Por eso, consulta el texto de la carta y las reglas aplicables a la partida; no asumas que todas las cartas reducen siempre 30.</div>
+  <h3>Contadores de daño y daño de ataques no son lo mismo</h3><p>Un contador equivale a 10 puntos de daño cuando se coloca por instrucción de un efecto. Colocar contadores no es lo mismo que infligir daño con un ataque y no se ve afectado por Debilidad, Resistencia u otros efectos que modifican el daño de ataques.</p>
+  <h3>Fuera de Combate</h3><p>Cuando el daño acumulado iguala o supera los PS, el Pokémon queda Fuera de Combate. El Pokémon y las cartas unidas a él van a la pila de descartes. El jugador que lo dejó Fuera de Combate toma las cartas de Premio que correspondan. Si el Pokémon Activo queda Fuera de Combate, su dueño debe promover un Pokémon de la Banca al Puesto Activo.</p>
+ </section>
+ <section id="evolucion">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/evolucion.jpg" alt="Ejemplos de Pokémon Básico, Fase 1 y Fase 2." loading="lazy"><figcaption>Ejemplos de Pokémon Básico, Fase 1 y Fase 2. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>08. Evolución</h2>
+  <div class="grid">
+   <div class="card"><b>Pokémon Básico</b>Puede ponerse directamente desde la mano en la Banca o en el Puesto Activo durante la preparación.</div>
+   <div class="card"><b>Fase 1</b>Se coloca sobre el Pokémon Básico indicado en la carta. Ejemplo de la guía: Crocalor evoluciona de Fuecoco.</div>
+   <div class="card"><b>Fase 2</b>Se coloca sobre el Pokémon de Fase 1 correspondiente. Ejemplo: Skeledirge evoluciona de Crocalor.</div>
+  </div>
+  <p>La carta debe indicar “Evoluciona de” y el nombre debe coincidir con el Pokémon que tienes en juego. Puedes evolucionar Pokémon en el Puesto Activo o en la Banca, pero solo si ya estaban en juego al comienzo de tu turno y no estás en tu primer turno.</p>
+  <ul><li>Se conservan las Energías y demás cartas unidas.</li><li>Se conservan los contadores de daño.</li><li>Se eliminan las Condiciones Especiales y los efectos de ataques que afectaban al Pokémon.</li><li>El Pokémon nuevo no puede usar los ataques ni las habilidades de la evolución anterior.</li></ul>
+ </section>
+ <section id="habilidades">
+  <h2>09. Habilidades y Chequeo Pokémon</h2>
+  <h3>Habilidades</h3><p>Son efectos distintos de los ataques. Lee cada habilidad: puede requerir activación, una condición concreta o funcionar automáticamente en un momento determinado. Pueden utilizarse las habilidades de Pokémon Activos y de la Banca. No cuentan como ataque.</p>
+  <h3>Chequeo Pokémon</h3><p>Ocurre después de que termina un turno y antes de que empiece el siguiente. La Guía de Reglas 2024 indica este orden para el Pokémon Activo:</p>
+  <ol><li>Resuelve las Condiciones Especiales en este orden: Envenenado, Quemado, Dormido y Paralizado.</li><li>Si está Envenenado, coloca un contador de daño.</li><li>Si está Quemado, coloca dos contadores de daño y lanza una moneda; con cara se recupera de Quemado.</li><li>Si está Dormido, lanza una moneda; con cara se despierta y con cruz sigue Dormido.</li><li>Si está Paralizado, se recupera durante el Chequeo Pokémon después de su siguiente turno.</li></ol>
+  <p>Los contadores colocados por veneno o quemadura permanecen aunque el Pokémon se recupere de esa condición.</p>
+ </section>
+ <section id="especiales">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/especiales.jpg" alt="Ejemplos de Pokémon con reglas especiales." loading="lazy"><figcaption>Ejemplos de Pokémon con reglas especiales. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>10. Condiciones especiales</h2>
+  <p>Las Condiciones Especiales descritas en las guías solo afectan al Pokémon Activo. Cuando un Pokémon pasa a la Banca o evoluciona, se recupera de todas ellas.</p>
+  <table><thead><tr><th>Condición</th><th>Cómo se indica</th><th>Efecto</th><th>Cómo se recupera</th></tr></thead><tbody>
+   <tr><td><b>Dormido</b></td><td>Gira la carta 90° hacia la izquierda.</td><td>No puede atacar ni retirarse. En el Chequeo Pokémon lanza moneda: cara despierta; cruz sigue dormido.</td><td>Al sacar cara en el Chequeo Pokémon, evolucionar o pasar a la Banca.</td></tr>
+   <tr><td><b>Quemado</b></td><td>Coloca un marcador de Quemado.</td><td>En el Chequeo Pokémon recibe 2 contadores de daño y lanza moneda. Con cara se recupera.</td><td>Con cara en el Chequeo Pokémon, al evolucionar o pasar a la Banca.</td></tr>
+   <tr><td><b>Confundido</b></td><td>Gira la carta para que la parte superior apunte hacia ti.</td><td>Antes de atacar lanza moneda. Cara: ataque normal. Cruz: no ataca y se coloca 3 contadores de daño sobre sí mismo.</td><td>Al evolucionar o pasar a la Banca.</td></tr>
+   <tr><td><b>Paralizado</b></td><td>Gira la carta 90° hacia la derecha.</td><td>No puede atacar ni retirarse. Se recupera después de su siguiente turno, durante el Chequeo Pokémon.</td><td>Después de su siguiente turno, al evolucionar o pasar a la Banca.</td></tr>
+   <tr><td><b>Envenenado</b></td><td>Coloca un marcador de Envenenado.</td><td>En cada Chequeo Pokémon recibe 1 contador de daño.</td><td>Al evolucionar o pasar a la Banca.</td></tr>
+  </tbody></table>
+  <div class="note">Un Pokémon no puede tener dos marcadores de Quemado ni dos de Envenenado: una nueva aplicación sustituye a la anterior. Confundido, Dormido y Paralizado usan la orientación de la carta, por lo que solo se mantiene la última de esas condiciones que le afecte. En cambio, Envenenado y Quemado usan marcadores y pueden coexistir con otra condición.</div>
+  <p>Las condiciones que impiden retirarse son Dormido y Paralizado. Retirar al Pokémon elimina Confundido, Envenenado y Quemado; evolucionar o moverlo a la Banca elimina todas las Condiciones Especiales.</p>
+ </section>
+ <section id="pokemon-especiales">
+  <h2>11. Pokémon con reglas especiales</h2>
+  <p>La Guía de Reglas 2024 explica varias categorías que conceden reglas adicionales y, en muchos casos, más cartas de Premio al quedar Fuera de Combate.</p>
+  <table><thead><tr><th>Categoría</th><th>Descripción de la guía</th><th>Premios al quedar Fuera de Combate</th></tr></thead><tbody>
+   <tr><td><b>Pokémon ex</b></td><td>Pueden ser Básicos, de Fase 1 o de Fase 2; suelen tener muchos PS y ataques potentes.</td><td>2</td></tr>
+   <tr><td><b>Pokémon ex Teracristal</b></td><td>Además de las reglas ex, no reciben daño de ataques mientras están en la Banca.</td><td>2</td></tr>
+   <tr><td><b>Pokémon V</b></td><td>Pokémon Básicos poderosos, con PS y ataques elevados.</td><td>2</td></tr>
+   <tr><td><b>Pokémon VMAX</b></td><td>Evolucionan de determinados Pokémon V; la guía indica que la mayoría tienen al menos 300 PS.</td><td>3</td></tr>
+   <tr><td><b>Pokémon V-ASTRO</b></td><td>Evolucionan de determinados Pokémon V y tienen un Poder V-ASTRO, que puede ser ataque o habilidad.</td><td>2</td></tr>
+   <tr><td><b>Pokémon V-UNIÓN</b></td><td>Se forman con cuatro cartas diferentes del mismo nombre, que se juegan juntas desde la pila de descartes a la Banca. Solo se pueden poner en juego una vez por partida.</td><td>3</td></tr>
+   <tr><td><b>Pokémon Radiantes</b></td><td>Solo puedes incluir un Pokémon Radiante en tu baraja.</td><td>La guía no indica un premio adicional por ser Radiante.</td></tr>
+  </tbody></table>
+  <div class="note warning"><b>Poder V-ASTRO:</b> aunque tengas varios Pokémon V-ASTRO, solo puedes usar un Poder V-ASTRO durante toda la partida. La guía recomienda girar el marcador V-ASTRO para recordar que ya se utilizó.</div>
+  <p>Las reglas de Premios específicas aparecen indicadas en la carta. Comprueba siempre la regla impresa del Pokémon.</p>
+ </section>
+ <section id="regionales">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/regionales.jpg" alt="Ejemplos de formas regionales y Zona Perdida." loading="lazy"><figcaption>Ejemplos de formas regionales y Zona Perdida. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>12. Formas regionales y Zona Perdida</h2>
+  <h3>Formas regionales</h3><p>Algunos Pokémon tienen formas propias de una región y nombres de carta diferentes. La guía menciona formas de Alola, Galar y Paldea. La expresión regional forma parte del nombre: por ejemplo, Meowth, Meowth de Alola y Meowth de Galar tienen nombres distintos. Esto influye en la evolución: un Pokémon solo puede evolucionar a partir del nombre que figura en la carta correspondiente.</p>
+  <h3>Zona Perdida</h3><p>Las cartas que llegan a la Zona Perdida se apartan del juego en un montón separado de la pila de descartes. Algunos efectos pueden referirse a ellas, pero normalmente no vuelven a utilizarse durante esa partida.</p>
+ </section>
+ <section id="victoria">
+  <figure class="guide-figure"><img src="guia_pokemon_recursos/victoria.jpg" alt="Resumen visual de las condiciones para ganar la partida." loading="lazy"><figcaption>Resumen visual de las condiciones para ganar la partida. · Imagen extraída del material de referencia.</figcaption></figure>
+  <h2>13. Cómo ganar la partida</h2>
+  <ol><li>Consigue todas tus seis cartas de Premio.</li><li>Deja Fuera de Combate a todos los Pokémon que tenga tu rival en juego.</li><li>Gana si tu rival no tiene ninguna carta en su baraja al comenzar su turno y no puede robar.</li></ol>
+  <h3>Muerte Súbita</h3><p>Si ambos jugadores ganan al mismo tiempo, las reglas de la guía indican jugar una partida rápida de Muerte Súbita. En ella, gana la primera persona que consiga una carta de Premio.</p>
+ </section>
+ <section id="resumen">
+  <h2>14. Resumen de referencia rápida</h2>
+  <table><thead><tr><th>Acción o regla</th><th>Límite / recordatorio</th></tr></thead><tbody>
+   <tr><td>Robar</td><td>1 carta al comienzo del turno.</td></tr><tr><td>Banca</td><td>Hasta 5 Pokémon.</td></tr>
+   <tr><td>Unir Energía</td><td>1 carta por turno, salvo que un efecto indique otra cosa.</td></tr>
+   <tr><td>Retirada</td><td>Una vez por turno; paga el Coste de Retirada.</td></tr><tr><td>Evolucionar</td><td>No en el turno en que el Pokémon entró en juego ni durante el primer turno.</td></tr>
+   <tr><td>Objeto</td><td>Puedes jugar tantos como quieras.</td></tr><tr><td>Partidario</td><td>1 por turno; quien empieza no puede jugarlo en su primer turno.</td></tr>
+   <tr><td>Estadio</td><td>1 por turno y solo uno en juego a la vez.</td></tr><tr><td>Herramienta</td><td>1 por Pokémon.</td></tr>
+   <tr><td>Premios</td><td>6 al preparar la partida; algunos Pokémon conceden 2 o 3.</td></tr><tr><td>Atacar</td><td>Termina tu turno.</td></tr>
+  </tbody></table>
+ </section>
+ <section id="prueba">
+  <h2>15. Comprueba lo aprendido</h2>
+  <p>Selecciona una respuesta para cada pregunta y pulsa “Corregir”.</p>
+  <form id="quiz">
+   <div class="quiz-q"><b>1. ¿Cuántas cartas robas al comenzar tu turno?</b><label><input type="radio" name="q1" value="a"> Dos</label><label><input type="radio" name="q1" value="b"> Una</label><label><input type="radio" name="q1" value="c"> Seis</label></div>
+   <div class="quiz-q"><b>2. ¿Cuál es el máximo de Pokémon en la Banca?</b><label><input type="radio" name="q2" value="a"> Tres</label><label><input type="radio" name="q2" value="b"> Cuatro</label><label><input type="radio" name="q2" value="c"> Cinco</label></div>
+   <div class="quiz-q"><b>3. ¿Cuántas Energías de la mano puedes unir normalmente por turno?</b><label><input type="radio" name="q3" value="a"> Una</label><label><input type="radio" name="q3" value="b"> Dos</label><label><input type="radio" name="q3" value="c"> Todas las que quieras</label></div>
+   <div class="quiz-q"><b>4. ¿Qué acción termina tu turno?</b><label><input type="radio" name="q4" value="a"> Poner un Pokémon en la Banca</label><label><input type="radio" name="q4" value="b"> Atacar</label><label><input type="radio" name="q4" value="c"> Unir Energía</label></div>
+   <div class="quiz-q"><b>5. ¿Qué sucede cuando un Pokémon evoluciona?</b><label><input type="radio" name="q5" value="a"> Pierde sus Energías y daño</label><label><input type="radio" name="q5" value="b"> Conserva Energías y daño, pero se eliminan Condiciones Especiales</label><label><input type="radio" name="q5" value="c"> Se descarta inmediatamente</label></div>
+   <div class="quiz-q"><b>6. ¿Puede el jugador que empieza atacar en su primer turno?</b><label><input type="radio" name="q6" value="a"> Sí</label><label><input type="radio" name="q6" value="b"> No</label></div>
+   <button type="submit" style="border:0;border-radius:10px;background:#c62828;color:white;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer">Corregir respuestas</button>
+   <button type="reset" style="border:1px solid var(--line);border-radius:10px;background:white;padding:12px 18px;font:inherit;cursor:pointer;margin-left:7px">Reiniciar</button>
+   <div id="quizResult" class="result" aria-live="polite"></div>
+  </form>
+ </section>
+</main>
+</div>
+<footer>
+ <p><b>Fuentes integradas:</b> <i>Guía de Inicio Rápido — Pokémon Juego de Cartas Coleccionables</i> (19 páginas) y <i>Academia de Combate — Guía de Reglas</i> (edición 2024, 28 páginas). El contenido se ha reorganizado por temas y combinado para facilitar el aprendizaje; no se han reproducido las ilustraciones ni el diseño editorial de los PDF.</p>
+ <p>Esta página es un material didáctico basado en esos dos documentos, no sustituye el texto de las cartas ni las reglas oficiales aplicables a un evento concreto.</p>
+</footer>
+<script>
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLocaleLowerCase('es');
+ document.querySelectorAll('main section').forEach(s=>{
+  s.classList.toggle('hidden',!!q&&!s.innerText.toLocaleLowerCase('es').includes(q));
+ });
+});
+const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('nav a')];
+function updateProgress(){
+ const total=document.documentElement.scrollHeight-innerHeight;
+ const pct=total>0?Math.min(100,Math.round(scrollY/total*100)):100;
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct+' % leído';
+ let current=sections[0];
+ for(const s of sections){if(s.getBoundingClientRect().top<160)current=s;}
+ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+}
+addEventListener('scroll',updateProgress);addEventListener('resize',updateProgress);updateProgress();
+document.getElementById('quiz').addEventListener('submit',e=>{
+ e.preventDefault();const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'b',q6:'b'};
+ let score=0;for(const [k,v] of Object.entries(answers)){if(new FormData(e.target).get(k)===v)score++;}
+ document.getElementById('quizResult').textContent=`Resultado: ${score} de 6 respuestas correctas.`+(score===6?' ¡Dominaste los conceptos básicos!':' Repasa las secciones correspondientes e inténtalo de nuevo.');
+});
+document.getElementById('quiz').addEventListener('reset',()=>{document.getElementById('quizResult').textContent='';});
+</script>
+</body>
+</html>

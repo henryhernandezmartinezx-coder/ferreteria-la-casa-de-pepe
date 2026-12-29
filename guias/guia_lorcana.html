@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disney Lorcana TCG — Guía para principiantes</title>
+<meta name="description" content="Guía visual en español para aprender Disney Lorcana TCG: preparación, cartas, tinta, turnos, desafíos, ubicaciones y construcción de mazos.">
+<style>
+:root{--navy:#111a43;--navy2:#202d65;--gold:#e7c778;--cream:#fff9e9;--ink:#342c49;--muted:#667085;--line:#e7ddc7;--panel:#fffdf7;--blue:#b9dff1;--purple:#d6c5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2eee5;color:#26263a;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#2454a6}a:hover{color:#112e6e}.hero{background:radial-gradient(ellipse at 80% 15%,#5b4389 0,transparent 32%),radial-gradient(ellipse at 15% 80%,#305f8d 0,transparent 36%),linear-gradient(135deg,#10173b,#241c54 65%,#53356c);color:white;padding:54px 22px 42px;border-bottom:5px solid var(--gold)}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:#f3d991;font-weight:800;font-size:.78rem}.hero h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.04;margin:.4em 0}.hero p{font-size:1.12rem;max-width:720px;color:#f3efff}.hero-art{width:100%;max-height:290px;object-fit:contain;filter:drop-shadow(0 16px 20px #0007);border-radius:16px}.hero .pill{display:inline-block;border:1px solid #e7c77899;border-radius:999px;padding:6px 12px;margin:5px 6px 0 0;color:#fff4cb;font-size:.86rem}
+.layout{max-width:1120px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}.toc{position:sticky;top:14px;background:var(--navy);color:white;border-radius:16px;padding:20px 17px;box-shadow:0 8px 22px #1a21401c;max-height:calc(100vh - 28px);overflow:auto}.toc h2{font-size:1.05rem;margin:0 0 12px;color:var(--gold)}.toc a{display:block;color:#f2f1ff;text-decoration:none;padding:5px 7px;border-radius:7px;font-size:.9rem}.toc a:hover{background:#ffffff18}.content{min-width:0}.chapter{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(19px,3vw,32px);margin-bottom:22px;box-shadow:0 7px 18px #362a1808;scroll-margin-top:18px}.chapter h2{color:var(--navy);font-size:1.7rem;line-height:1.2;margin:0 0 14px;border-bottom:2px solid var(--gold);padding-bottom:10px}.chapter h3{color:#35305d;margin:22px 0 8px}.lead{font-size:1.08rem;color:#4e4b63}.note{border-left:4px solid #d8b45b;background:#fff3ce;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}.tip{border-left:4px solid #4e8baf;background:#eaf6fb;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}.warning{border-left:4px solid #b45c61;background:#fff0ef;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.tile h3{margin:0 0 5px}.img{width:100%;max-height:330px;object-fit:contain;background:#f7f2e8;border:1px solid #e8dfce;border-radius:12px;display:block;margin:12px auto}.caption{font-size:.84rem;color:var(--muted);margin-top:-5px}.ink{border-radius:12px;padding:13px;color:white;font-weight:750;min-height:75px;display:flex;align-items:center;gap:12px}.ink span{font-weight:500;font-size:.88rem;display:block}.amber{background:#b87525}.amethyst{background:#6d4a9b}.emerald{background:#2e8063}.ruby{background:#b64248}.sapphire{background:#276b9b}.steel{background:#505d72}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:3px 0 16px 48px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;display:grid;place-items:center}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat div{background:var(--navy);color:white;text-align:center;border-radius:12px;padding:16px}.stat strong{font-size:1.7rem;display:block;color:var(--gold)}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f0e8d5;color:var(--navy)}.mini-card{display:flex;gap:14px;align-items:flex-start}.mini-card img{width:130px;max-height:200px;object-fit:contain;border-radius:9px}.footer{background:#111a43;color:#e9e6f5;padding:30px 20px;text-align:center}.footer a{color:#f3d991}.source-list li{margin:8px 0}.small{font-size:.88rem;color:var(--muted)}.quiz button{background:var(--navy);color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;margin:5px}.quiz button:hover{background:#33458b}.answer{display:none;padding:12px;background:#e9f6eb;border-radius:9px;margin-top:10px}.toplink{display:inline-block;margin-top:8px;font-size:.9rem}
+
+/* Extras visuales e interactivos */
+figure.visual{margin:18px 0 22px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px;overflow:hidden}
+figure.visual img{width:100%;max-height:430px;object-fit:contain;display:block;border-radius:10px;background:#f7f2e8;cursor:zoom-in;transition:transform .22s ease}
+figure.visual img:hover{transform:scale(1.012)}
+figure.visual figcaption{padding:9px 5px 2px;color:var(--muted);font-size:.88rem}
+.visual-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.visual-pair figure{margin:12px 0}
+.image-missing{display:block;border:1px dashed #b8ad96;background:#f8f3e8;color:#645b4d;border-radius:10px;padding:18px;text-align:center;font-size:.9rem;margin:8px 0}
+.image-source-link{font-weight:700;display:inline-block;margin-top:6px}
+.interactive-lab{border:2px solid #d6b65e;background:linear-gradient(135deg,#fffdf7,#f2efff)}
+.lab-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.lab-card{background:#fff;border:1px solid #dcd4c3;border-radius:14px;padding:17px;min-width:0}
+.lab-card h3{margin:0 0 8px}
+.control-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.control-row button,.ink-choice,.choice-btn{border:1px solid #c7c1d5;border-radius:9px;padding:9px 12px;cursor:pointer;background:#f6f3fb;color:#272747;font:inherit;font-weight:700}
+.control-row button.primary,.choice-btn:hover,.ink-choice:hover{background:#202d65;color:#fff}
+.control-row button:focus-visible,.ink-choice:focus-visible,.choice-btn:focus-visible{outline:3px solid #e7c778;outline-offset:2px}
+.big-number{font-size:2.5rem;font-weight:850;color:#171f53;line-height:1.15;font-variant-numeric:tabular-nums}
+.progress-track{height:12px;background:#e9e5ef;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#5f4a98,#e0b84f);transition:width .2s}
+.feedback{background:#edf7ed;border-left:4px solid #428553;padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;min-height:2.4em}
+.feedback.bad{background:#fff0ef;border-color:#bb5960}
+.lab-card label{display:block;font-weight:700;margin:9px 0 4px}
+.lab-card input,.lab-card select,.glossary-search{font:inherit;padding:9px 10px;border:1px solid #c9c2d4;border-radius:8px;max-width:100%;background:white}
+.ink-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.ink-choice{display:flex;align-items:center;gap:8px;text-align:left;min-height:52px}
+.ink-choice[aria-pressed="true"]{outline:3px solid #e7c778;background:#fff8da;color:#242243}
+.ink-dot{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none;border:1px solid #0002}
+.ink-detail{border-radius:12px;background:#f3f0fa;border:1px solid #ddd5ea;padding:14px;min-height:70px}
+.answer-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.question-card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
+.question-card h3{margin:0 0 10px}
+.choice-list{display:flex;flex-wrap:wrap;gap:8px}
+.choice-btn{font-size:.94rem;text-align:left}
+.choice-btn.correct{background:#e6f5e8;border-color:#4c925d;color:#164c24}
+.choice-btn.incorrect{background:#fff0ef;border-color:#c96c72;color:#7b2228}
+.quiz-score{background:#111a43;color:white;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 5px 18px #0002}
+.quiz-score strong{color:#f3d991}
+.glossary-search{width:100%;margin:8px 0 12px}
+#lightbox{border:0;border-radius:16px;padding:12px;max-width:min(92vw,1000px);max-height:92vh;background:#111a43;color:white;box-shadow:0 20px 70px #0009}
+#lightbox::backdrop{background:#070a19dd}
+#lightbox img{display:block;max-width:86vw;max-height:76vh;object-fit:contain;margin:auto;border-radius:9px;background:#f6f1e7}
+#lightbox .lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 3px 2px}
+#lightbox button{border:1px solid #8d8aa8;background:#252f63;color:white;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.turn-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.turn-flow .flow-step{padding:13px 8px;text-align:center;background:#f1ecfb;border:1px solid #d8cde9;border-radius:10px;position:relative;font-weight:750;cursor:pointer}
+.turn-flow .flow-step span{display:block;font-size:.82rem;font-weight:500;color:#5e5875}
+.turn-flow .flow-step.active{background:#ffefb7;border-color:#d0a92f;box-shadow:0 0 0 2px #d0a92f44}
+.small-control-note{font-size:.86rem;color:var(--muted)}
+@media(max-width:850px){.lab-grid{grid-template-columns:1fr}.turn-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.visual-pair{grid-template-columns:1fr}.ink-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-score{position:static}}
+@media print{.interactive-lab .control-row button,.choice-btn,#lightbox{display:none!important}figure.visual{break-inside:avoid}}
+
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-art{max-height:220px}.layout{grid-template-columns:1fr}.toc{position:relative;top:0;max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.stat{grid-template-columns:1fr}.mini-card{display:block}.mini-card img{width:145px}.chapter{padding:18px}.hero{padding-top:36px}}
+@media print{body{background:white}.hero{padding:25px;background:#172047!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.layout{display:block;margin:0 auto}.toc{display:none}.chapter{break-inside:avoid;box-shadow:none}.chapter h2{break-after:avoid}.img{max-height:250px}a{color:inherit;text-decoration:none}}
+
+/* Reemplazos visuales autónomos: no dependen de servidores externos. */
+.image-fallback{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:16px;align-items:stretch;margin:14px 0 20px;padding:12px;background:linear-gradient(135deg,#10183d,#26366b);border:1px solid #d9c78e;border-radius:16px;box-shadow:0 8px 22px #141a3720;color:#f7f2e6}
+.image-fallback .fallback-art{min-width:0;border-radius:11px;overflow:hidden;background:#f1e7ce;display:flex;align-items:center;justify-content:center}
+.image-fallback svg{display:block;width:100%;height:auto;max-height:360px}
+.image-fallback .fallback-copy{align-self:center;padding:8px 10px 8px 0}
+.fallback-kicker{display:inline-block;font-size:.72rem;letter-spacing:.09em;font-weight:850;text-transform:uppercase;color:#f0d68f;margin-bottom:8px}
+.image-fallback h3{color:#fff;margin:0 0 9px;font-size:1.18rem;line-height:1.25}
+.image-fallback p{color:#e3e5f3;margin:0 0 10px;font-size:.93rem}
+.image-fallback details{border-top:1px solid #59658e;padding-top:9px;margin-top:10px}
+.image-fallback summary{cursor:pointer;color:#f4d98e;font-weight:750}
+.image-fallback details p{margin:9px 0 0}
+.image-fallback a{display:inline-block;color:#f4d98e;font-size:.84rem;font-weight:750;margin-top:10px}
+.song-study{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.song-study .tile{margin:0;min-width:0}
+.song-check{margin:18px 0;padding:17px;border:1px solid #d7c992;border-radius:14px;background:linear-gradient(135deg,#fffdf8,#eef3ff)}
+.song-check h3{margin-top:0}
+.song-question{padding:10px 0;border-top:1px solid #e0d8c7}
+.song-question:first-of-type{border-top:0}
+.song-question .control-row{margin-bottom:6px}
+.song-feedback{font-weight:700;min-height:1.4em;color:#24456e}
+.quiz-progress{height:10px;border-radius:999px;overflow:hidden;background:#e6e2ee;margin:12px 0 5px}
+.quiz-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#32a78b,#d4aa45);transition:width .2s ease}
+.quiz-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.quiz-toolbar button{border:1px solid #c7c1d5;background:#f6f3fb;border-radius:9px;padding:9px 12px;font:inherit;font-weight:750;cursor:pointer;color:#272747}
+.quiz-toolbar button:hover{background:#202d65;color:#fff}
+.question-card{transition:opacity .15s ease}
+.question-card[hidden]{display:none!important}
+.question-card .choice-btn{width:100%;text-align:left;line-height:1.35}
+.question-card .choice-btn.correct{background:#e3f6e8;border-color:#32955a;color:#174e2d}
+.question-card .choice-btn.incorrect{background:#fff0ef;border-color:#d76c69;color:#852a2a}
+.quiz-feedback{min-height:2.5em;margin:9px 0 0;line-height:1.4}
+.quiz-score{margin-top:14px}
+@media(max-width:700px){.image-fallback{grid-template-columns:1fr}.image-fallback .fallback-copy{padding:6px 5px 8px}.song-study{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.image-fallback{break-inside:avoid;background:#f8f5ec!important;color:#161a2e!important;border:1px solid #9a8b6c}.image-fallback h3,.image-fallback p,.image-fallback a,.image-fallback summary{color:#161a2e!important}.image-fallback svg{max-height:250px}.song-check,.question-card{break-inside:avoid}}
+
+</style>
+
+<script id="tcg-embedded-return-deduplicator">
+(function(){
+  function hideEmbeddedReturnButton(){
+    try {
+      if (window.parent !== window) {
+        var returnButton = document.getElementById('tcg-return-home');
+        if (returnButton) {
+          returnButton.style.setProperty('display', 'none', 'important');
+          returnButton.setAttribute('aria-hidden', 'true');
+          returnButton.setAttribute('tabindex', '-1');
+        }
+      }
+    } catch (e) {}
+  }
+  // The guide button is created later in <body>, so wait until the HTML is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideEmbeddedReturnButton, { once: true });
+  } else {
+    hideEmbeddedReturnButton();
+  }
+})();
+</script>
+</head>
+<body>
+<style id="tcg-return-style">#tcg-return-home{position:fixed;z-index:10000;top:12px;left:12px;background:#e9c477;color:#211b0e;border:1px solid #b99a4d;border-radius:10px;padding:10px 14px;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #0005;cursor:pointer}#tcg-return-home:hover{filter:brightness(1.08)}@media print{#tcg-return-home{display:none!important}}</style>
+<button id="tcg-return-home" type="button" aria-label="Volver a la página de inicio">← Volver a La Casa del TCG</button>
+<script id="tcg-return-script">document.getElementById('tcg-return-home').addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage('tcg-guide-return-home','*');}else{window.location.href='../La_Casa_del_TCG.html';}});</script>
+
+<header class="hero" id="inicio">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">Manual visual · Nivel inicial</div>
+   <h1>Disney Lorcana<br>Trading Card Game</h1>
+   <p>Aprende a jugar paso a paso: invoca personajes Disney, administra tu tinta, emprende misiones y reúne conocimiento para ganar.</p>
+   <span class="pill">Reglas explicadas en español</span><span class="pill">Ejemplos prácticos</span><span class="pill">Guía para imprimir</span>
+  </div>
+  <img class="hero-art" src="https://icv2.com/images/gallery/1500x1500_2d7c29c7e28bf5112d435a564e72e66c8307eb9a0b95cb458ae475b4.jpg" alt="Imagen de referencia de la guía rápida de Disney Lorcana" loading="lazy">
+ </div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Índice">
+<h2>Tu ruta de aprendizaje</h2>
+<a href="#laboratorio">✦ Laboratorio interactivo</a><a href="#objetivo">1. Objetivo del juego</a><a href="#preparacion">2. Preparar la partida</a><a href="#cartas">3. Conoce las cartas</a><a href="#tintas">4. Los seis tipos de tinta</a><a href="#zonas">5. Zonas de juego</a><a href="#turno">6. Estructura del turno</a><a href="#tinta">7. Tinta y recursos</a><a href="#personajes">8. Personajes</a><a href="#misiones">9. Emprender misiones</a><a href="#desafios">10. Desafíos</a><a href="#acciones">11. Acciones y canciones</a><a href="#objetos">12. Objetos</a><a href="#ubicaciones">13. Ubicaciones</a><a href="#palabras">14. Palabras clave</a><a href="#mazo">15. Construir un mazo</a><a href="#estrategia">16. Estrategia inicial</a><a href="#ejemplo">17. Ejemplo de turno</a><a href="#errores">18. Errores frecuentes</a><a href="#glosario">19. Glosario</a><a href="#prueba">20. Comprueba lo aprendido</a><a href="#fuentes">Fuentes y recursos</a>
+</nav>
+<main class="content">
+
+<section class="chapter interactive-lab" id="laboratorio">
+ <div class="lab-intro"><div><span class="eyebrow" style="color:#6b569b">Practica aquí mismo</span><h2 style="margin-top:5px">Laboratorio interactivo</h2></div><span class="pill" style="background:#202d65">Sin instalar nada</span></div>
+ <p class="lead">Prueba el contador de lore y la tinta en una mini simulación. Los cambios solo sirven para practicar esta guía; no son un marcador conectado a una partida real.</p>
+ <div class="lab-grid">
+  <div class="lab-card" id="loreLab"><h3>🏆 Contador de lore</h3><p class="small">La partida estándar se gana al llegar a 20 lore.</p>
+   <div class="big-number"><span id="loreValue">0</span><span style="font-size:1rem;font-weight:600"> / 20</span></div>
+   <div class="progress-track" role="progressbar" aria-label="Progreso hacia 20 lore" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgress"><div class="progress-fill" id="loreFill"></div></div>
+   <div class="control-row"><button class="primary" type="button" data-lore="1">+1 lore</button><button class="primary" type="button" data-lore="2">+2 lore</button><button type="button" data-lore="-1">−1 lore</button><button type="button" id="loreReset">Reiniciar</button></div>
+   <div class="feedback" id="loreMessage" aria-live="polite">Estás a 20 lore de la meta.</div>
+  </div>
+  <div class="lab-card" id="inkLab"><h3>🖋️ Simulador de tinta</h3><p class="small">Empieza con 3 unidades preparadas; añade tinta o paga el coste de una carta.</p>
+   <div class="big-number"><span id="inkValue">3</span><span style="font-size:1rem;font-weight:600"> disponibles</span></div>
+   <label for="cardCost">Coste de la carta que quieres jugar</label><select id="cardCost"><option value="1">1 tinta</option><option value="2">2 tintas</option><option value="3" selected>3 tintas</option><option value="4">4 tintas</option><option value="5">5 tintas</option><option value="6">6 tintas</option><option value="7">7 tintas</option><option value="8">8 tintas</option><option value="9">9 tintas</option><option value="10">10 tintas</option></select>
+   <div class="control-row"><button class="primary" type="button" id="addInk">Añadir 1 tinta</button><button class="primary" type="button" id="payInk">Pagar carta</button><button type="button" id="inkReset">Reiniciar</button></div>
+   <div class="feedback" id="inkMessage" aria-live="polite">Tienes justo la tinta para pagar una carta de coste 3.</div>
+  </div>
+  <div class="lab-card"><h3>🧭 Mini decisión de reglas</h3><p><strong>Situación:</strong> acabas de jugar un personaje. No tiene <em>Rush</em> ni otra habilidad que cambie las reglas. ¿Puede emprender una misión o desafiar este mismo turno?</p>
+   <div class="control-row"><button class="choice-btn" type="button" data-decision="quest">Puede emprender una misión</button><button class="choice-btn" type="button" data-decision="challenge">Puede desafiar</button><button class="choice-btn" type="button" data-decision="neither">Normalmente, ninguna de las dos</button></div>
+   <div class="feedback" id="decisionFeedback" aria-live="polite">Elige una respuesta para comprobarla.</div>
+  </div>
+  <div class="lab-card"><h3>📝 Lista rápida antes de jugar</h3>
+   <label><input type="checkbox"> Mazo preparado y barajado</label><label><input type="checkbox"> Mano inicial de 7 cartas</label><label><input type="checkbox"> Contador de lore en 0</label><label><input type="checkbox"> Contadores de daño a mano</label>
+   <p class="small-control-note">Marca cada paso a medida que preparas la partida. Las casillas no modifican las reglas del juego.</p>
+  </div>
+ </div>
+</section>
+
+<section class="chapter" id="objetivo">
+<h2>1. ¿Cuál es el objetivo de Lorcana?</h2>
+<p class="lead">Disney Lorcana es un juego de cartas estratégico para dos jugadores. Cada jugador crea un mazo de personajes, objetos y otras cartas, y compite por reunir <strong>20 puntos de conocimiento (lore)</strong>.</p>
+<div class="stat"><div><strong>20</strong>lore para ganar</div><div><strong>7</strong>cartas iniciales</div><div><strong>60+</strong>cartas en un mazo construido</div></div>
+<p>La forma más común de ganar lore es enviar personajes a una <em>misión</em> (quest). Pero hay un riesgo: un personaje que emprende una misión queda agotado y puede convertirse en objetivo de un desafío rival.</p>
+<div class="note"><strong>Idea central:</strong> no necesitas derrotar a todos los personajes rivales. Debes equilibrar ganar lore, proteger a tus personajes y gastar la tinta con cabeza.</div>
+</section>
+<section class="chapter" id="preparacion">
+<h2>2. Preparar una partida</h2>
+<ol class="steps"><li><strong>Baraja tu mazo.</strong> Cada jugador tiene su propio mazo; no se mezclan.</li><li><strong>Coloca tu contador de lore en 0.</strong> Puedes usar un contador, dados o la aplicación oficial.</li><li><strong>Roba 7 cartas.</strong> Mira tu mano sin enseñársela al rival.</li><li><strong>Corrige la mano inicial si lo deseas.</strong> Cada jugador puede devolver cualquier cantidad de cartas al fondo del mazo y robar hasta volver a tener siete; luego baraja. Si estás aprendiendo, podéis omitir esta regla en vuestra primera partida.</li><li><strong>Decidid quién empieza.</strong> Usad una moneda, dado u otro método acordado.</li></ol>
+<figure class="visual"><img src="https://ravensburger.cloud/cms/gallery/lorcana-web/products/gateway/dlc_htp_items_1920x1080_de.jpg" alt="Preparación de una partida de Disney Lorcana con tapete y cartas" loading="lazy"><figcaption>Ejemplo visual de una mesa y materiales de juego. Pulsa la imagen para ampliarla.</figcaption></figure>
+<div class="tip">Antes de empezar, ten a mano un contador de lore y contadores para marcar el daño que reciben los personajes. Los dados sirven, siempre que ambos jugadores puedan interpretar claramente el resultado.</div>
+</section>
+<section class="chapter" id="cartas">
+<h2>3. Aprende a leer una carta</h2>
+<p>Los números y símbolos impresos te dicen cuánto cuesta jugar una carta, qué tinta utiliza y qué hace en la partida.</p>
+<img class="img" src="https://beholdgames.com.au/cdn/shop/files/DLC_S2_INT03_MediaAlerts_CardsDLC_S2_EN_MediaAlerts_AnatomyofaCard_c4122fec-1e7a-46f1-b283-838a7c5430b9.jpg?v=1718710041&width=1445" alt="Diagrama de las partes de una carta de Lorcana" loading="lazy">
+<p class="caption">Imagen de referencia: partes de una carta. La edición y el diseño gráfico pueden variar.</p>
+<table><thead><tr><th>Parte</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td><strong>Coste</strong></td><td>Cuánta tinta debes pagar para jugar la carta.</td></tr>
+<tr><td><strong>Icono del tintero</strong></td><td>Indica que puedes colocar esa carta boca abajo en tu tintero para convertirla en recurso.</td></tr>
+<tr><td><strong>Nombre y versión</strong></td><td>Identifica la carta y, en personajes, la versión concreta del personaje.</td></tr>
+<tr><td><strong>Tipo de tinta</strong></td><td>La tinta a la que pertenece la carta. Un mazo construido normal puede usar una o dos tintas.</td></tr>
+<tr><td><strong>Fuerza</strong></td><td>El daño que hace un personaje al desafiar a otro.</td></tr>
+<tr><td><strong>Voluntad</strong></td><td>Cuánto daño puede acumular un personaje antes de ser desterrado.</td></tr>
+<tr><td><strong>Valor de lore</strong></td><td>Cuánto lore ganas cuando ese personaje emprende una misión.</td></tr>
+<tr><td><strong>Texto de reglas</strong></td><td>Habilidades y efectos. Si una carta contradice una regla general, sigue el texto de la carta cuando corresponda.</td></tr>
+<tr><td><strong>Rareza y número de colección</strong></td><td>Ayudan a identificar la impresión de la carta; no equivalen por sí solos a su fuerza en el juego.</td></tr>
+</tbody></table>
+<figure class="visual"><img src="https://mktg-assets.tcgplayer.com/content/lorcana/2023/05/01/LSV-Lorcana-CardTypes.jpg" alt="Ejemplos visuales de diferentes tipos de cartas de Lorcana" loading="lazy"><figcaption>Comparación visual de cartas. Las canciones son acciones; las ubicaciones son otro tipo de carta.</figcaption></figure>
+<div class="note">No confundas <strong>fuerza</strong> con <strong>voluntad</strong>: una determina el daño que hace el personaje en un desafío y la otra cuánto daño puede soportar.</div>
+</section>
+<section class="chapter" id="tintas">
+<h2>4. Los seis tipos de tinta</h2>
+<p>Las tintas representan enfoques de juego. No existe una tinta que gane automáticamente a todas las demás; las cartas concretas y la combinación elegida importan mucho.</p>
+<div class="grid2">
+<div class="ink amber">🟡 Ámbar <span>Apoyo, personajes que trabajan en equipo y recuperación de recursos según las cartas.</span></div>
+<div class="ink amethyst">🟣 Amatista <span>Ventaja de cartas, manipulación y efectos mágicos según las cartas.</span></div>
+<div class="ink emerald">🟢 Esmeralda <span>Interferencia, control del ritmo y efectos que incomodan al rival.</span></div>
+<div class="ink ruby">🔴 Rubí <span>Agilidad, presión y herramientas para desafiar o controlar amenazas.</span></div>
+<div class="ink sapphire">🔵 Zafiro <span>Desarrollo de tinta y preparación de jugadas de mayor coste.</span></div>
+<div class="ink steel">⚙️ Acero <span>Resistencia, fuerza y efectos que pueden castigar a personajes rivales.</span></div>
+</div>
+<figure class="visual"><img src="https://ggwpacademy.com/wp-content/uploads/2025/08/Lorcana-Ink-Types-Overview-768x432.png" alt="Resumen visual de los seis tipos de tinta de Disney Lorcana" loading="lazy"><figcaption>Resumen visual de las familias de tinta. Los colores ayudan a reconocer las cartas, pero las habilidades concretas determinan su función.</figcaption></figure>
+<p><strong>Explora una tinta:</strong> selecciona un color para ver su enfoque general.</p>
+<div class="ink-switcher" role="group" aria-label="Elegir una tinta">
+<button class="ink-choice" type="button" data-ink="amber" aria-pressed="true"><span class="ink-dot" style="background:#dca72e"></span>Ámbar</button>
+<button class="ink-choice" type="button" data-ink="amethyst" aria-pressed="false"><span class="ink-dot" style="background:#7f54b6"></span>Amatista</button>
+<button class="ink-choice" type="button" data-ink="emerald" aria-pressed="false"><span class="ink-dot" style="background:#328d67"></span>Esmeralda</button>
+<button class="ink-choice" type="button" data-ink="ruby" aria-pressed="false"><span class="ink-dot" style="background:#c3444c"></span>Rubí</button>
+<button class="ink-choice" type="button" data-ink="sapphire" aria-pressed="false"><span class="ink-dot" style="background:#2d80b9"></span>Zafiro</button>
+<button class="ink-choice" type="button" data-ink="steel" aria-pressed="false"><span class="ink-dot" style="background:#626c7b"></span>Acero</button>
+</div><div class="ink-detail" id="inkDetail" aria-live="polite"><strong>Ámbar:</strong> suele destacar el apoyo y la cooperación entre personajes.</div>
+<p class="small">Estas descripciones son tendencias generales, no reglas fijas. Lee siempre el texto de cada carta.</p>
+</section>
+<section class="chapter" id="zonas">
+<h2>5. Zonas de juego</h2>
+<figure class="visual"><img src="https://www.takaratomy.co.jp/products/disneylorcana/media/2024/12/img_playsheet01%402x.jpg" alt="Tapete con zonas de juego de Disney Lorcana" loading="lazy"><figcaption>Un tapete puede ayudar a identificar dónde va cada carta. No todos los tapetes organizan las zonas igual.</figcaption></figure>
+<div class="grid2">
+<div class="tile"><h3>🂠 Mazo</h3><p>Tu pila de robo. Permanece boca abajo; roba de la parte superior.</p></div>
+<div class="tile"><h3>✋ Mano</h3><p>Las cartas que tienes disponibles. La mano es privada: no enseñes su contenido al oponente salvo que un efecto lo indique.</p></div>
+<div class="tile"><h3>🖋️ Tintero</h3><p>Cartas colocadas boca abajo que funcionan como tinta. Se agotan al pagar costes y se preparan de nuevo al inicio de tu turno.</p></div>
+<div class="tile"><h3>✨ Zona de juego</h3><p>Donde juegas personajes, objetos y ubicaciones. Las cartas jugadas permanecen aquí si su tipo y efecto lo indican.</p></div>
+<div class="tile"><h3>🗑️ Pila de descarte</h3><p>Donde suelen ir las cartas descartadas o las cartas de acción después de resolver sus efectos. Su contenido suele ser público.</p></div>
+<div class="tile"><h3>🏆 Contador de lore</h3><p>Registra el lore que has acumulado. Mantén el total claro para ambos jugadores.</p></div>
+</div>
+</section>
+<section class="chapter" id="turno">
+<h2>6. Estructura de un turno</h2>
+<p>Un turno tiene una fase de comienzo y una fase principal. Durante la fase principal puedes realizar acciones en el orden que prefieras, respetando los límites de cada acción.</p>
+<div class="grid2">
+<div class="tile"><h3>1. Preparar (Ready)</h3><p>Endereza tus cartas agotadas: personajes, objetos y tinta que deban prepararse.</p></div>
+<div class="tile"><h3>2. Comienzo (Set)</h3><p>Se resuelven los efectos que ocurren al comienzo del turno, según indiquen las cartas.</p></div>
+<div class="tile"><h3>3. Robar (Draw)</h3><p>Roba una carta. El primer jugador no roba durante su primer turno.</p></div>
+<div class="tile"><h3>4. Fase principal</h3><p>Coloca una carta en el tintero si puede ir allí, juega cartas pagando sus costes, emprende misiones, desafía y activa habilidades permitidas.</p></div>
+</div>
+<div class="turn-flow" aria-label="Fases iniciales del turno"><div class="flow-step active">1. Preparar<span>Endereza cartas</span></div><div class="flow-step">2. Comienzo<span>Resuelve efectos</span></div><div class="flow-step">3. Robar<span>Roba 1 carta</span></div><div class="flow-step">4. Fase principal<span>Actúa en el orden que quieras</span></div></div>
+<div class="note">No tienes que hacer las acciones en un orden fijo dentro de la fase principal. Por ejemplo, puedes añadir tinta antes de jugar una carta para disponer de más recursos ese turno.</div>
+</section>
+<section class="chapter" id="tinta">
+<h2>7. Tinta: el recurso que paga tus cartas</h2>
+<p>Para jugar una carta, paga su coste agotando la cantidad necesaria de cartas preparadas en tu tintero. Una carta de coste 3 requiere gastar tres unidades de tinta.</p>
+<ol class="steps"><li><strong>Comprueba si la carta tiene el icono del tintero.</strong> Solo las cartas que lo muestran pueden convertirse normalmente en tinta.</li><li><strong>Una vez por turno,</strong> durante tu fase principal, puedes colocar una carta apta de tu mano boca abajo en el tintero.</li><li><strong>Agota tinta para pagar.</strong> Gira las cartas de tinta utilizadas; no las descartes.</li><li><strong>Al comenzar tu siguiente turno,</strong> vuelve a preparar tu tinta.</li></ol>
+<div class="tip"><strong>Consejo:</strong> no coloques automáticamente la carta más cara en el tintero. Piensa si la necesitas para una combinación, si no es inkable (no puede convertirse en tinta) o si puedes jugarla pronto.</div>
+</section>
+<section class="chapter" id="personajes">
+<h2>8. Personajes: jugar, preparar y agotar</h2>
+<p>Los personajes son la parte central de muchas estrategias: consiguen lore, desafían a personajes rivales y tienen habilidades propias.</p>
+<figure class="visual"><img src="https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/KXEWFHRZNBDKBOCSUHDF4SNSIA.jpg" alt="Jugadores usando cartas de Disney Lorcana durante una partida" loading="lazy"><figcaption>La orientación de las cartas ayuda a distinguir qué está preparado y qué está agotado.</figcaption></figure>
+<div class="grid2">
+<div class="tile"><h3>Jugar un personaje</h3><p>Paga su coste y ponlo en tu zona de juego. Normalmente entra agotado solo si el efecto lo indica; de lo contrario entra preparado.</p></div>
+<div class="tile"><h3>Agotar (exert)</h3><p>Girar una carta de lado indica que está agotada. Las cartas agotadas pueden ser objetivos de desafíos, y no pueden volver a usarse para acciones que exijan agotarlas hasta prepararse de nuevo.</p></div>
+<div class="tile"><h3>Preparar (ready)</h3><p>Volver la carta a posición vertical. En general, preparas tus cartas al comienzo de tu turno.</p></div>
+<div class="tile"><h3>Daño y destierro</h3><p>El daño se acumula sobre los personajes. Si el daño alcanza o supera su voluntad, el personaje es desterrado y va a la pila de descarte de su propietario.</p></div>
+</div>
+<div class="warning"><strong>Importante:</strong> un personaje recién jugado normalmente no puede emprender una misión ni desafiar durante ese mismo turno. Las habilidades como <em>Rush</em> pueden cambiar lo que puede hacer en combate, pero no permiten automáticamente emprender una misión ese turno.</div>
+</section>
+<section class="chapter" id="misiones">
+<h2>9. Emprender una misión (Quest)</h2>
+<p>Emprender una misión es la forma más habitual de ganar lore. Para hacerlo, agota un personaje preparado que pueda actuar y suma su valor de lore a tu contador.</p>
+<div class="mini-card"><img src="https://cdn.shopify.com/s/files/1/0883/2606/files/disney-lorcana-rules-diagrams-4_41_34-pm_jpg.png?v=1741822638" alt="Ejemplo visual de una carta de personaje" loading="lazy"><div><h3>Ejemplo sencillo</h3><p>Si tu personaje tiene valor de lore 2 y emprende una misión, ganas 2 lore. Si después terminas el turno con 18 lore, te faltarán 2 para alcanzar la meta de 20.</p><p class="small">El personaje queda agotado tras la misión, así que evalúa si lo estás exponiendo a un desafío rival.</p></div></div>
+<div class="tip">No todo personaje debe emprender una misión cada turno. A veces es mejor conservar uno preparado para desafiar o para activar una habilidad.</div>
+</section>
+<section class="chapter" id="desafios">
+<h2>10. Desafíos entre personajes</h2>
+<p>En un desafío, un personaje tuyo desafía a un personaje rival que esté agotado. Ambos personajes se hacen daño al mismo tiempo según su fuerza.</p>
+<ol class="steps"><li>Elige un personaje tuyo preparado que pueda desafiar.</li><li>Elige un personaje rival agotado como objetivo.</li><li>Ambos infligen daño igual a su fuerza al otro personaje.</li><li>Comprueba el daño acumulado: los personajes cuyo daño sea igual o superior a su voluntad son desterrados.</li></ol>
+<table><thead><tr><th>Tu personaje</th><th>Rival</th><th>Resultado ilustrativo</th></tr></thead><tbody>
+<tr><td>Fuerza 3</td><td>Fuerza 2, voluntad 3</td><td>El rival recibe 3 de daño. Tu personaje recibe 2. Revisa la voluntad y el daño que ya tuviera cada uno.</td></tr>
+<tr><td>Fuerza 1</td><td>Voluntad 5</td><td>El daño de 1 por sí solo no destierra al rival, salvo que ya tenga daño suficiente.</td></tr>
+</tbody></table>
+<figure class="visual"><img src="https://r2-media.wdwnt.com/2024/03/disney-lorcana-rules-diagrams-4.41.55%E2%80%AFPM.jpg" alt="Diagrama de ejemplo de daño durante un desafío entre personajes" loading="lazy"><figcaption>Diagrama visual de un desafío. Comprueba el daño frente a la voluntad y al daño que cada personaje ya acumula.</figcaption></figure>
+<div class="note">El desafío no es una batalla entre todos los personajes a la vez: eliges una pareja y resuelves el daño correspondiente. El daño suele permanecer sobre los personajes hasta que un efecto lo quite o el personaje abandone el juego.</div>
+</section>
+<section class="chapter" id="acciones">
+<h2>11. Acciones y canciones</h2>
+<p>Las <strong>acciones</strong> hacen algo concreto cuando las juegas: pueden dar recursos, robar cartas, mover personajes, hacer daño o alterar la mesa. Sigue el texto de la carta en orden; una vez resuelta, una acción normalmente va a la pila de descarte.</p>
+<figure class="visual"><img src="https://totalcards.net/cdn/shop/files/lor-164_1.jpg?v=1712065795&width=800" alt="Carta One Jump Ahead, ejemplo de acción canción de tinta Zafiro" loading="lazy"><figcaption>Ejemplo estudiado: <em>One Jump Ahead</em>. Si el sitio de origen bloquea la imagen, la guía mostrará una ficha visual local con el coste, el tipo y el efecto.</figcaption></figure>
+<div class="song-study">
+ <div class="tile"><h3>Coste: 2</h3><p>Para jugarla de forma normal, paga dos unidades de tinta preparada.</p></div>
+ <div class="tile"><h3>Tinta: Zafiro</h3><p>El símbolo de tinta identifica el color de la carta, que importa al construir el mazo.</p></div>
+ <div class="tile"><h3>Tipo: Acción · Canción</h3><p>Las canciones son acciones especiales que pueden cantarse en lugar de pagar su coste.</p></div>
+ <div class="tile"><h3>Su efecto</h3><p>Pone la carta superior de tu mazo en tu tintero boca abajo y <strong>agotada</strong>.</p></div>
+</div>
+<h3>¿Cómo puedes jugar una canción?</h3>
+<div class="grid2">
+ <div class="tile"><h3>Opción A · Pagar tinta</h3><p>Paga el coste impreso y resuelve la acción normalmente.</p></div>
+ <div class="tile"><h3>Opción B · Cantarla</h3><p>Si el texto de esa canción lo permite, agota un personaje que cumpla el requisito de coste para jugarla sin pagar tinta.</p></div>
+</div>
+<p><strong>En este ejemplo:</strong> un personaje con coste 2 o más puede agotarse para cantar <em>One Jump Ahead</em> gratis. Después se aplica su efecto: la carta superior del mazo va al tintero boca abajo y agotada. No se trata de la acción normal de poner una carta desde la mano en el tintero; lo permite expresamente el efecto de esta canción.</p>
+<div class="note"><strong>Para recordarlo:</strong> cantar una canción no es lo mismo que emprender una misión. Se agota el personaje para pagar el modo de juego de la canción; luego se resuelve el texto impreso.</div>
+<div class="song-check" id="songCheck">
+ <h3>Comprueba cómo funciona <em>One Jump Ahead</em></h3>
+ <p>Selecciona una respuesta en cada caso para comprobar que entiendes la carta.</p>
+ <div class="song-question" data-song-q="sing">
+  <strong>1. Tu personaje cuesta 2. ¿Puede cantar esta canción sin pagar las 2 tintas?</strong>
+  <div class="control-row"><button class="choice-btn" type="button" data-song-correct="true">Sí, si lo agoto</button><button class="choice-btn" type="button" data-song-correct="false">No, siempre hay que pagar</button></div>
+  <p class="song-feedback" aria-live="polite">Elige una respuesta.</p>
+ </div>
+ <div class="song-question" data-song-q="ink">
+  <strong>2. ¿Cómo entra al tintero la carta superior del mazo?</strong>
+  <div class="control-row"><button class="choice-btn" type="button" data-song-correct="false">Boca abajo y preparada</button><button class="choice-btn" type="button" data-song-correct="true">Boca abajo y agotada</button></div>
+  <p class="song-feedback" aria-live="polite">Elige una respuesta.</p>
+ </div>
+ <div class="song-question" data-song-q="after">
+  <strong>3. Después de resolver la canción, ¿qué ocurre con la carta de canción?</strong>
+  <div class="control-row"><button class="choice-btn" type="button" data-song-correct="true">Va al descarte, salvo que un efecto indique otra cosa</button><button class="choice-btn" type="button" data-song-correct="false">Se queda siempre en juego</button></div>
+  <p class="song-feedback" aria-live="polite">Elige una respuesta.</p>
+ </div>
+</div>
+</section>
+
+<section class="chapter" id="objetos">
+<h2>12. Objetos</h2>
+<p>Los objetos suelen permanecer en juego después de pagarlos. Pueden ofrecer habilidades pasivas o activadas que te dan valor a lo largo de varios turnos.</p>
+<div class="visual-pair"><figure class="visual"><img src="https://totalcards.net/cdn/shop/files/lor-032_2.jpg?v=1711575316&width=535" alt="Carta Dinglehopper, objeto de Disney Lorcana" loading="lazy"><figcaption><strong>Ejemplo: Dinglehopper.</strong> Los objetos tienen habilidades; lee cómo y cuándo se activan.</figcaption></figure><figure class="visual"><img src="https://totalcards.net/cdn/shop/files/LORCANAf-WiW-168_077222ef-0c13-43ab-b7c0-ee4f86f65a8d.jpg?v=1763121567" alt="Carta Fairy Godmother's Wand, objeto de Lorcana" loading="lazy"><figcaption><strong>Otro ejemplo.</strong> Compara el coste con el efecto que aporta a tu estrategia.</figcaption></figure></div>
+<ul><li>Lee si el objeto tiene una habilidad que funciona automáticamente o si debes activarla.</li><li>Si la habilidad tiene el símbolo de agotar, agota el objeto para usarla y espera a que se prepare antes de volver a usarla.</li><li>Los objetos no son personajes, por lo que no emprenden misiones ni desafían, a menos que un efecto indique que se convierten o se tratan de otra forma.</li></ul>
+</section>
+<section class="chapter" id="ubicaciones">
+<h2>13. Ubicaciones (Locations)</h2>
+<p>Las ubicaciones representan lugares del mundo de Lorcana y añaden decisiones de movimiento y defensa. Pagas su coste para jugarlas; luego puedes mover personajes a ellas pagando el coste de movimiento indicado.</p>
+<div class="visual-pair"><figure class="visual"><img src="https://images.scrydex.com/lorcana/FBL-68/large" alt="Carta Casa Madrigal — Casita, ubicación de Lorcana" loading="lazy"><figcaption>Ejemplo de una ubicación. Revisa coste, voluntad, movimiento, lore y habilidad.</figcaption></figure><figure class="visual"><img src="https://www.takaratomy.co.jp/products/disneylorcana/media/2024/12/img_playsheet01%402x.jpg" alt="Tapete de juego de Lorcana" loading="lazy"><figcaption>Vista general de la mesa de juego.</figcaption></figure></div>
+
+<ul><li>Una ubicación puede tener un valor de lore que indique cuánto lore obtienes al comienzo de tu turno si tienes personajes allí, según las reglas de la ubicación.</li><li>Los personajes en ubicaciones pueden recibir beneficios o protección indicados por la carta.</li><li>Las ubicaciones pueden ser desafiadas por personajes rivales cuando las reglas lo permiten. Revisa el texto y las reglas actuales para resolver cada caso.</li></ul>
+<div class="tip">Cuando evalúes una ubicación, compara el coste de jugarla y mover personajes con el beneficio que te ofrece durante los turnos siguientes.</div>
+</section>
+<section class="chapter" id="palabras">
+<h2>14. Palabras clave que conviene reconocer</h2>
+<p>Las palabras clave resumen reglas frecuentes. Esta lista es introductoria; el texto completo de la carta y las reglas oficiales determinan exactamente cómo funcionan.</p>
+<table><thead><tr><th>Palabra</th><th>Idea básica</th></tr></thead><tbody>
+<tr><td><strong>Rush</strong></td><td>Permite al personaje desafiar durante el turno en que entra en juego; no significa que pueda emprender una misión ese mismo turno.</td></tr>
+<tr><td><strong>Bodyguard</strong></td><td>Puede proteger a otros personajes bajo las condiciones de la habilidad, normalmente obligando a considerar primero al guardián agotado como objetivo.</td></tr>
+<tr><td><strong>Evasive</strong></td><td>Limita qué personajes pueden desafiar a ese personaje: por lo general, solo personajes con Evasive pueden desafiarlo.</td></tr>
+<tr><td><strong>Ward</strong></td><td>Protege frente a ciertas selecciones del oponente; no impide todos los efectos ni todos los desafíos.</td></tr>
+<tr><td><strong>Support</strong></td><td>Al emprender una misión, puede aumentar la fuerza de otro personaje, según el texto de la habilidad.</td></tr>
+<tr><td><strong>Reckless</strong></td><td>Restringe las decisiones del personaje y puede obligarlo a desafiar si puede hacerlo, según las reglas de la palabra clave.</td></tr>
+<tr><td><strong>Shift</strong></td><td>Permite jugar una versión de un personaje sobre otra versión elegible pagando el coste de Shift, si se cumplen las condiciones.</td></tr>
+</tbody></table>
+<div class="note">Las palabras clave pueden tener reglas detalladas y excepciones. Para partidas organizadas, consulta las reglas completas vigentes.</div>
+</section>
+<section class="chapter" id="mazo">
+<h2>15. Construir un mazo de formato construido</h2>
+<p>Para el formato construido habitual, estas son las reglas de base de un mazo:</p>
+<ul><li><strong>60 cartas como mínimo.</strong> Puedes jugar con más, aunque un mazo ajustado suele ayudar a encontrar tus cartas clave con más regularidad.</li><li><strong>Hasta 4 copias</strong> de una misma carta, identificada por su nombre completo de carta. Las distintas versiones de un personaje tienen nombres de carta distintos.</li><li><strong>Una o dos tintas</strong> en el mazo.</li></ul>
+<h3>Curva de costes</h3>
+<p>Un mazo necesita cartas que puedas jugar pronto y otras que tengan impacto más adelante. Si todas cuestan mucho, pasarás los primeros turnos sin desarrollar tu mesa; si todas cuestan poco, quizá te falten respuestas poderosas al final.</p>
+<table><thead><tr><th>Coste</th><th>Función habitual</th><th>Pregunta al construir</th></tr></thead><tbody><tr><td>1–2</td><td>Desarrollar pronto, preparar el plan</td><td>¿Tengo jugadas útiles desde el primer turno?</td></tr><tr><td>3–4</td><td>Consolidar la mesa y generar valor</td><td>¿Mis cartas se apoyan entre sí?</td></tr><tr><td>5+</td><td>Impacto grande, respuesta o finalizador</td><td>¿Puedo pagar estas cartas a tiempo?</td></tr></tbody></table>
+<div class="tip">Para empezar, modifica un mazo inicial en lugar de construir uno desde cero. Cambia pocas cartas cada vez y juega varias partidas para identificar qué mejora realmente.</div>
+</section>
+<section class="chapter" id="estrategia">
+<h2>16. Consejos estratégicos para principiantes</h2>
+<div class="grid2">
+<div class="tile"><h3>Administra la tinta</h3><p>Intenta colocar tinta cada turno cuando tengas una carta apropiada. Antes de hacerlo, piensa si la carta podría ser clave para tu plan.</p></div>
+<div class="tile"><h3>Cuenta el lore</h3><p>Comprueba cuánto lore puedes ganar este turno y cuánto necesita el rival para ganar. La carrera puede terminar antes de lo esperado.</p></div>
+<div class="tile"><h3>Evalúa el riesgo</h3><p>Un personaje agotado tras una misión puede ser desafiado. No todos los personajes deben exponerse en cada turno.</p></div>
+<div class="tile"><h3>Lee las condiciones</h3><p>Las habilidades suelen exigir un objetivo, un momento concreto o un coste. Resuelve exactamente lo que dice la carta.</p></div>
+<div class="tile"><h3>Prioriza la consistencia</h3><p>Elige una idea central y cartas que la apoyen. Un mazo con muchas cartas fuertes pero sin sinergia puede funcionar peor que uno coherente.</p></div>
+<div class="tile"><h3>Aprende de cada partida</h3><p>Después de jugar, identifica qué cartas se quedaron sin usar, cuándo te faltó tinta y qué decisión habría cambiado el resultado.</p></div>
+</div>
+</section>
+<section class="chapter" id="ejemplo">
+<h2>17. Ejemplo de un turno</h2>
+<p>Imagina que empiezas tu segundo turno y tienes tres cartas preparadas en el tintero.</p>
+<ol class="steps"><li><strong>Preparas:</strong> enderezas las cartas agotadas que controles y resuelves los efectos de comienzo pertinentes.</li><li><strong>Robas:</strong> tomas una carta del mazo (salvo que una regla o efecto indique otra cosa).</li><li><strong>Añades tinta:</strong> colocas una carta inkable de tu mano boca abajo en el tintero. Ahora tienes cuatro unidades disponibles.</li><li><strong>Juegas:</strong> pagas tres unidades para jugar un personaje de coste 3. Te queda una unidad preparada.</li><li><strong>Decides:</strong> puedes jugar otra carta de coste 1 si te resulta útil, activar una habilidad permitida o usar un personaje que ya estaba en juego desde el comienzo del turno para emprender una misión o desafiar.</li><li><strong>Cierras el turno:</strong> revisa tu lore y deja claro qué cartas están agotadas para que el rival pueda comenzar.</li></ol>
+<div class="note">Es un ejemplo didáctico, no una mano real. Los efectos de las cartas pueden cambiar el orden, el coste o las acciones disponibles.</div>
+</section>
+<section class="chapter" id="errores">
+<h2>18. Errores frecuentes</h2>
+<ul><li><strong>Agotar tinta y descartarla:</strong> la tinta se agota para pagar; normalmente permanece en el tintero y se prepara en tu siguiente turno.</li><li><strong>Emprender una misión con un personaje recién jugado:</strong> normalmente no se puede ese turno, salvo que una habilidad cambie expresamente esa regla.</li><li><strong>Olvidar que el personaje queda agotado:</strong> una misión o un desafío suele agotarlo, dejándolo expuesto.</li><li><strong>Confundir fuerza y voluntad:</strong> la fuerza determina cuánto daño hace; la voluntad cuánto daño soporta.</li><li><strong>Ignorar la condición de una habilidad:</strong> el texto de una carta puede limitar objetivos, momentos, tintas o costes.</li><li><strong>Creer que la rareza decide la partida:</strong> una carta rara no siempre encaja mejor en tu estrategia que una común.</li></ul>
+</section>
+<section class="chapter" id="glosario">
+<h2>19. Glosario rápido</h2>
+<label for="glossarySearch"><strong>Busca un término:</strong></label><input class="glossary-search" id="glossarySearch" type="search" placeholder="Ej.: tinta, misión, Shift…" autocomplete="off"><p class="small" id="glossaryResult" aria-live="polite">Se muestran todos los términos.</p>
+<table id="glossaryTable"><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody>
+<tr><td>Lore / conocimiento</td><td>Puntos que acumulas para ganar; la meta estándar es 20.</td></tr><tr><td>Ink / tinta</td><td>Recurso que gastas para pagar costes.</td></tr><tr><td>Inkable</td><td>Carta que muestra el icono que permite ponerla en el tintero.</td></tr><tr><td>Ready / preparado</td><td>Carta en posición vertical, lista para usar si cumple las demás condiciones.</td></tr><tr><td>Exert / agotado</td><td>Carta girada de lado tras pagar un coste o realizar una acción que la agota.</td></tr><tr><td>Quest / misión</td><td>Agotar un personaje para ganar el lore que indique.</td></tr><tr><td>Challenge / desafío</td><td>Un personaje desafía a un personaje rival agotado y ambos se hacen daño.</td></tr><tr><td>Banish / desterrar</td><td>Retirar una carta del juego y ponerla en la pila de descarte correspondiente.</td></tr><tr><td>Shift</td><td>Jugar una versión de personaje sobre otra elegible mediante un coste especial.</td></tr><tr><td>Location / ubicación</td><td>Una carta de lugar que puede dar beneficios a personajes que estén allí.</td></tr>
+</tbody></table>
+</section>
+<section class="chapter quiz" id="prueba">
+<h2>20. Comprueba lo aprendido</h2>
+<p>Ahora tienes una prueba de <strong>15 preguntas</strong> para repasar las reglas esenciales. Elige una respuesta por pregunta: recibirás una explicación inmediata, podrás revisar los errores y repetir el cuestionario.</p>
+<div class="quiz-progress" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="quizProgress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+<p class="small" id="quizProgressText" aria-live="polite">0 de 15 preguntas respondidas.</p>
+<div class="answer-grid" id="scoredQuiz">
+<div class="question-card" data-q="0" data-explain="La condición estándar de victoria es alcanzar 20 lore. La estrategia no consiste necesariamente en derrotar a todos los personajes rivales."><h3>1. ¿Cuál es la meta habitual para ganar una partida estándar?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Derrotar todos los personajes rivales</button><button class="choice-btn" type="button" data-correct="true">B. Llegar a 20 puntos de lore</button><button class="choice-btn" type="button" data-correct="false">C. Quedarse sin cartas en la mano</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="1" data-explain="La mano inicial normal es de 7 cartas. Después puedes usar la regla de cambio de mano si corresponde al formato."><h3>2. ¿Cuántas cartas roba cada jugador para empezar?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. 5 cartas</button><button class="choice-btn" type="button" data-correct="true">B. 7 cartas</button><button class="choice-btn" type="button" data-correct="false">C. 10 cartas</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="2" data-explain="En Core Constructed, el mazo debe tener al menos 60 cartas. Revisa siempre las reglas del formato concreto al jugar otro modo."><h3>3. ¿Cuál es el tamaño mínimo normal de un mazo Core Constructed?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. 40 cartas</button><button class="choice-btn" type="button" data-correct="false">B. 50 cartas</button><button class="choice-btn" type="button" data-correct="true">C. 60 cartas</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="3" data-explain="La regla general de construcción permite hasta 4 copias de una carta con el mismo nombre completo, salvo indicación específica."><h3>4. ¿Cuál es el máximo habitual de copias con el mismo nombre completo en un mazo construido?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. 2 copias</button><button class="choice-btn" type="button" data-correct="true">B. 4 copias</button><button class="choice-btn" type="button" data-correct="false">C. 6 copias</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="4" data-explain="Un mazo construido normal combina como máximo dos tipos de tinta."><h3>5. ¿Cuántos tipos de tinta puedes combinar en un mazo construido normal?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="true">A. Hasta dos</button><button class="choice-btn" type="button" data-correct="false">B. Hasta cuatro</button><button class="choice-btn" type="button" data-correct="false">C. Los seis obligatoriamente</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="5" data-explain="La acción normal de entintar permite poner desde la mano una carta con el símbolo de tinta. Esa acción está limitada normalmente a una vez por turno."><h3>6. ¿Qué carta puedes poner normalmente en el tintero como acción del turno?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Cualquier carta de la mano</button><button class="choice-btn" type="button" data-correct="true">B. Una carta de la mano que tenga el símbolo de tinta</button><button class="choice-btn" type="button" data-correct="false">C. Una carta del descarte</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="6" data-explain="Para pagar, agotas las unidades de tinta preparadas necesarias. No descartas esas cartas de tinta: permanecen en el tintero."><h3>7. ¿Qué haces para pagar el coste impreso de una carta?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="true">A. Agotas unidades de tinta preparada por el coste</button><button class="choice-btn" type="button" data-correct="false">B. Descartas el mismo número de cartas</button><button class="choice-btn" type="button" data-correct="false">C. Devuelves tinta a la mano</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="7" data-explain="Emprender una misión agota al personaje y normalmente te da el lore que aparece en la carta."><h3>8. ¿Qué ocurre normalmente cuando un personaje emprende una misión?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="true">A. Se agota y ganas el lore que indica</button><button class="choice-btn" type="button" data-correct="false">B. Se descarta después de puntuar</button><button class="choice-btn" type="button" data-correct="false">C. No se agota</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="8" data-explain="Normalmente un personaje recién jugado no puede emprender una misión ni desafiar ese turno. Rush permite desafiar, pero no habilita por sí solo a emprender misión."><h3>9. Un personaje recién jugado no tiene habilidades que cambien las reglas. ¿Puede emprender una misión ese mismo turno?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Sí, siempre</button><button class="choice-btn" type="button" data-correct="true">B. No, normalmente debe esperar</button><button class="choice-btn" type="button" data-correct="false">C. Solo si el rival lo permite</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="9" data-explain="Normalmente se desafía a un personaje rival agotado. Algunas habilidades modifican las opciones habituales."><h3>10. ¿A qué personaje rival puede desafiar normalmente tu personaje?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="true">A. A uno rival que esté agotado</button><button class="choice-btn" type="button" data-correct="false">B. A cualquier carta de la mano rival</button><button class="choice-btn" type="button" data-correct="false">C. Solo a un objeto</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="10" data-explain="La fuerza determina el daño que hace el personaje. En un desafío, ambos personajes se hacen daño según su fuerza; el daño acumulado también importa para saber si son desterrados."><h3>11. ¿Qué determina el daño que un personaje hace en un desafío?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="true">A. Su valor de fuerza</button><button class="choice-btn" type="button" data-correct="false">B. Su valor de lore</button><button class="choice-btn" type="button" data-correct="false">C. El coste de tinta de la carta</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="11" data-explain="Las acciones normalmente van al descarte una vez resueltas, salvo que un efecto o regla indique una excepción."><h3>12. Tras resolver una acción normal, ¿dónde va la carta?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Al tintero</button><button class="choice-btn" type="button" data-correct="true">B. A la pila de descarte</button><button class="choice-btn" type="button" data-correct="false">C. Siempre se queda en mesa</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="12" data-explain="One Jump Ahead pone la carta superior de tu mazo en tu tintero boca abajo y agotada. Es una forma de obtener tinta adicional a través del efecto de la canción."><h3>13. ¿Qué efecto tiene One Jump Ahead?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Roba tres cartas</button><button class="choice-btn" type="button" data-correct="true">B. Pone la carta superior del mazo en el tintero boca abajo y agotada</button><button class="choice-btn" type="button" data-correct="false">C. Devuelve un personaje a la mano</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="13" data-explain="El texto de esta canción permite que un personaje tuyo de coste 2 o más se agote para cantarla gratis."><h3>14. ¿Qué personaje puede cantar gratis One Jump Ahead?</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Un personaje de coste 1 o más</button><button class="choice-btn" type="button" data-correct="true">B. Un personaje de coste 2 o más, agotándolo</button><button class="choice-btn" type="button" data-correct="false">C. Cualquier personaje rival</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+<div class="question-card" data-q="14" data-explain="No confundas el efecto de esta canción con el entintado normal: la carta que pone en el tintero entra boca abajo y agotada."><h3>15. La carta que entra en el tintero por One Jump Ahead queda…</h3><div class="choice-list"><button class="choice-btn" type="button" data-correct="false">A. Boca abajo y preparada</button><button class="choice-btn" type="button" data-correct="false">B. Boca arriba y preparada</button><button class="choice-btn" type="button" data-correct="true">C. Boca abajo y agotada</button></div><p class="small quiz-feedback" aria-live="polite">Elige una respuesta.</p></div>
+</div>
+<div class="quiz-toolbar"><button type="button" id="filterMissed" aria-pressed="false">Repasar falladas y pendientes</button><button type="button" id="resetQuiz">Reiniciar cuestionario</button></div>
+<div class="quiz-score"><span>Respuestas correctas: <strong id="quizScore">0 / 15</strong></span><span id="quizGrade">Empieza cuando estés listo.</span></div>
+<div class="note"><strong>Consejo de estudio:</strong> intenta explicar con tus propias palabras por qué una opción es correcta. Si fallas una pregunta, lee la explicación y vuelve a intentarla antes de reiniciar.</div>
+</section>
+
+<section class="chapter" id="fuentes">
+<h2>Fuentes oficiales e imágenes de referencia</h2>
+<p>Esta guía es un material educativo independiente, creado para explicar los conceptos básicos en español. Las reglas detalladas, las excepciones y los formatos pueden cambiar; consulta las fuentes oficiales antes de jugar en un torneo.</p>
+<ul class="source-list">
+<li><a href="https://disneylorcana.com/en/how-to-play/" target="_blank" rel="noopener">Disney Lorcana — Cómo jugar (tutorial oficial)</a></li>
+<li><a href="https://disneylorcana.com/en/resources/" target="_blank" rel="noopener">Disney Lorcana — Recursos, reglas rápidas y reglas completas</a></li>
+<li><a href="https://disneylorcana.com/en/play/ways-to-play/" target="_blank" rel="noopener">Disney Lorcana — Formatos de juego</a></li>
+<li><a href="https://cdn.ravensburger.com/lorcana/quickstart-en" target="_blank" rel="noopener">Ravensburger — Reglas rápidas (referencia en inglés)</a></li>
+<li><a href="https://beholdgames.com.au/products/dlc11098271-pack" target="_blank" rel="noopener">Imagen: diagrama de las partes de una carta</a></li>
+<li><a href="https://icv2.com/gallery/53823/1" target="_blank" rel="noopener">Imagen: guía rápida y ejemplos de cartas</a></li>
+<li><a href="https://www.takaratomy.co.jp/products/disneylorcana/media/2024/12/img_playsheet01%402x.jpg" target="_blank" rel="noopener">Imagen: tapete de juego de referencia</a></li>
+<li><a href="https://ggwpacademy.com/lorcana-ink-colors-guide-traits-styles-strategy/" target="_blank" rel="noopener">Imagen: panorama de los seis tipos de tinta</a></li>
+<li><a href="https://mktg-assets.tcgplayer.com/content/lorcana/2023/05/01/LSV-Lorcana-CardTypes.jpg" target="_blank" rel="noopener">Imagen: ejemplos de tipos de carta</a></li>
+<li><a href="https://disneylorcana.com/en/news/2025/12/2025-12-explore-distant-lands/" target="_blank" rel="noopener">Disney Lorcana: guía oficial sobre ubicaciones</a></li>
+<li><a href="https://disneylorcana.com/en/news/2026/03/item-cards/" target="_blank" rel="noopener">Disney Lorcana: guía oficial sobre objetos</a></li>
+</ul>
+<p class="small">Las fotografías originales proceden de sitios externos y necesitan conexión. Si un sitio bloquea una imagen, se sustituye automáticamente por un esquema didáctico local integrado en este HTML; así la explicación sigue visible aunque la fotografía no cargue. Las imágenes originales que sí cargan pueden ampliarse al pulsarlas. Los derechos de las ilustraciones y marcas pertenecen a sus respectivos titulares. Esta guía no está afiliada a ni patrocinada por Disney o Ravensburger.</p>
+<a class="toplink" href="#inicio">↑ Volver al inicio</a>
+</section>
+</main>
+</div>
+<footer class="footer"><strong>Disney Lorcana TCG · Guía visual para principiantes</strong><br>Aprende las reglas, practica y construye tu propia estrategia.<br><span class="small" style="color:#d9d5e8">Consejo: guarda este archivo y ábrelo con Chrome o Edge. Para imprimirlo, usa Ctrl+P.</span></footer>
+<dialog id="lightbox" aria-label="Visor de imagen ampliada"><div class="lightbox-bar"><span id="lightboxCaption">Imagen ampliada</span><button type="button" id="closeLightbox" aria-label="Cerrar imagen">Cerrar ✕</button></div><img id="lightboxImage" alt=""><div class="lightbox-bar"><a id="lightboxSource" href="#" target="_blank" rel="noopener" style="color:#f3d991">Abrir imagen original</a><span class="small" style="color:#e9e6f5">Pulsa Esc para cerrar</span></div></dialog>
+<script>
+function toggle(id){const el=document.getElementById(id);const b=document.querySelector('[aria-controls="'+id+'"]');const open=el.style.display==='block';el.style.display=open?'none':'block';if(b)b.setAttribute('aria-expanded',String(!open));}
+// Contador de lore
+let lore=0;
+function renderLore(){const value=document.getElementById('loreValue'),fill=document.getElementById('loreFill'),bar=document.getElementById('loreProgress'),msg=document.getElementById('loreMessage');if(!value)return;value.textContent=lore;fill.style.width=Math.min(100,lore/20*100)+'%';bar.setAttribute('aria-valuenow',String(lore));if(lore>=20){msg.textContent='¡Meta alcanzada! Has llegado a 20 lore o más.';msg.classList.remove('bad');}else{msg.textContent='Tienes '+lore+' lore. Te '+(20-lore===1?'falta ':'faltan ')+(20-lore)+' para llegar a 20.';msg.classList.remove('bad');}}
+document.querySelectorAll('[data-lore]').forEach(b=>b.addEventListener('click',()=>{lore=Math.max(0,Math.min(99,lore+Number(b.dataset.lore)));renderLore();}));document.getElementById('loreReset')?.addEventListener('click',()=>{lore=0;renderLore();});
+// Simulador de tinta: una representación didáctica, no una partida real.
+let ink=3;
+function renderInk(message,bad=false){document.getElementById('inkValue').textContent=ink;const m=document.getElementById('inkMessage');m.textContent=message;m.classList.toggle('bad',bad);}
+document.getElementById('addInk')?.addEventListener('click',()=>{ink=Math.min(20,ink+1);renderInk('Ahora tienes '+ink+' unidades de tinta en el simulador.');});
+document.getElementById('payInk')?.addEventListener('click',()=>{const cost=Number(document.getElementById('cardCost').value);if(ink<cost){renderInk('Te faltan '+(cost-ink)+' unidades de tinta para pagar esta carta.',true);}else{ink-=cost;renderInk('Coste pagado: '+cost+'. Te quedan '+ink+' unidades de tinta disponibles.');}});
+document.getElementById('inkReset')?.addEventListener('click',()=>{ink=3;renderInk('Simulador reiniciado: tienes 3 unidades disponibles.');});
+// Decisión rápida de reglas
+const decisionTexts={quest:'No normalmente. Un personaje recién jugado no puede emprender una misión ese mismo turno, salvo que una habilidad indique lo contrario.',challenge:'No en esta situación: el personaje no tiene Rush ni otra habilidad que cambie las reglas. Rush permitiría desafiar, pero no emprender una misión.',neither:'¡Correcto! Sin una habilidad que cambie las reglas, el personaje recién jugado normalmente no puede emprender una misión ni desafiar este turno.'};
+document.querySelectorAll('[data-decision]').forEach(b=>b.addEventListener('click',()=>{const m=document.getElementById('decisionFeedback');m.textContent=decisionTexts[b.dataset.decision];m.classList.toggle('bad',b.dataset.decision!=='neither');}));
+// Selector de seis tintas
+const inkInfo={amber:'Ámbar suele destacar el apoyo y la cooperación entre personajes.',amethyst:'Amatista suele ofrecer efectos mágicos, ventaja de cartas o manipulación.',emerald:'Esmeralda suele dificultar los planes del rival e interferir con su ritmo.',ruby:'Rubí suele aportar presión y herramientas para desafiar o controlar amenazas.',sapphire:'Zafiro suele ayudar a desarrollar tinta y preparar jugadas de coste alto.',steel:'Acero suele aportar fuerza, resistencia y efectos que castigan amenazas.'};
+document.querySelectorAll('[data-ink]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ink]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const panel=document.getElementById('inkDetail');panel.textContent=b.textContent.trim()+': '+inkInfo[b.dataset.ink]+' Estas son tendencias, no reglas fijas.';}));
+// Cuestionario: puntuación, progreso, explicación y repaso de errores.
+const quizAnswers=new Map();
+const quizCards=[...document.querySelectorAll('#scoredQuiz .question-card')];
+let onlyMissed=false;
+function renderQuizScore(){
+ let score=0;quizAnswers.forEach(v=>{if(v===true)score++;});
+ const scoreEl=document.getElementById('quizScore');if(scoreEl)scoreEl.textContent=score+' / '+quizCards.length;
+ const answered=quizAnswers.size,progress=document.getElementById('quizProgress'),fill=document.getElementById('quizProgressFill'),progressText=document.getElementById('quizProgressText'),grade=document.getElementById('quizGrade');
+ if(progress)progress.setAttribute('aria-valuenow',String(answered));if(fill)fill.style.width=(answered/Math.max(1,quizCards.length)*100)+'%';
+ if(progressText)progressText.textContent=answered+' de '+quizCards.length+' preguntas respondidas.';
+ if(grade){if(answered<quizCards.length)grade.textContent='Continúa: quedan '+(quizCards.length-answered)+'.';else if(score===quizCards.length)grade.textContent='¡Excelente! Dominaste esta prueba.';else if(score>=12)grade.textContent='Muy bien. Repasa las preguntas incorrectas.';else if(score>=8)grade.textContent='Buen comienzo. Revisa las explicaciones y vuelve a intentarlo.';else grade.textContent='Conviene repasar los capítulos y repetir la prueba.';}
+ quizCards.forEach(card=>{const value=quizAnswers.get(card.dataset.q);card.hidden=onlyMissed && value===true;});
+ const filterBtn=document.getElementById('filterMissed');if(filterBtn){filterBtn.textContent=onlyMissed?'Mostrar todas las preguntas':'Repasar falladas y pendientes';filterBtn.setAttribute('aria-pressed',String(onlyMissed));}
+}
+quizCards.forEach(card=>{card.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.correct==='true';quizAnswers.set(card.dataset.q,correct);
+ card.querySelectorAll('.choice-btn').forEach(x=>x.classList.remove('correct','incorrect'));
+ btn.classList.add(correct?'correct':'incorrect');
+ const feedback=card.querySelector('.quiz-feedback'),explanation=card.dataset.explain||'';
+ feedback.textContent=(correct?'¡Correcto! ':'No exactamente. ')+explanation;
+ feedback.style.color=correct?'#225c2e':'#8a2930';renderQuizScore();
+ }));});
+document.getElementById('resetQuiz')?.addEventListener('click',()=>{quizAnswers.clear();onlyMissed=false;quizCards.forEach(card=>{card.hidden=false;card.querySelectorAll('.choice-btn').forEach(btn=>btn.classList.remove('correct','incorrect'));const f=card.querySelector('.quiz-feedback');f.textContent='Elige una respuesta.';f.style.color='';});renderQuizScore();});
+document.getElementById('filterMissed')?.addEventListener('click',()=>{onlyMissed=!onlyMissed;renderQuizScore();});
+// Práctica específica sobre la canción One Jump Ahead.
+document.querySelectorAll('[data-song-q]').forEach(group=>{group.querySelectorAll('[data-song-correct]').forEach(btn=>btn.addEventListener('click',()=>{
+ const correct=btn.dataset.songCorrect==='true';group.querySelectorAll('[data-song-correct]').forEach(x=>x.classList.remove('correct','incorrect'));btn.classList.add(correct?'correct':'incorrect');
+ const explanations={sing:'Sí. One Jump Ahead permite que un personaje de coste 2 o más se agote para cantarla gratis.',ink:'La carta del tope del mazo entra en el tintero boca abajo y agotada.',after:'La canción es una acción y normalmente va al descarte después de resolverse.'};
+ const key=group.dataset.songQ,feedback=group.querySelector('.song-feedback');feedback.textContent=(correct?'¡Correcto! ':'No exactamente. ')+(explanations[key]||'Revisa el texto de la carta.');feedback.style.color=correct?'#225c2e':'#8a2930';
+ }));});
+// Búsqueda dinámica del glosario
+const glossarySearch=document.getElementById('glossarySearch');if(glossarySearch){glossarySearch.addEventListener('input',()=>{const q=glossarySearch.value.trim().toLocaleLowerCase('es');const rows=[...document.querySelectorAll('#glossaryTable tbody tr')];let shown=0;rows.forEach(row=>{const match=row.textContent.toLocaleLowerCase('es').includes(q);row.hidden=!match;if(match)shown++;});document.getElementById('glossaryResult').textContent=q?(shown+' término(s) coinciden con «'+glossarySearch.value+'».'):'Se muestran todos los términos.';});}
+// Visor y sustituciones visuales locales: nunca dejar solo un aviso de imagen rota.
+const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage'),lightboxCaption=document.getElementById('lightboxCaption'),lightboxSource=document.getElementById('lightboxSource');
+function localIllustration(img){
+ const key=((img.alt||'')+' '+(img.getAttribute('src')||'')+' '+(img.closest('section')?.id||'')).toLocaleLowerCase('es');
+ let type='general';
+ if(/one jump ahead|canción|song|acciones/.test(key))type='song';
+ else if(/parte.*carta|anatomy|card anatomy|tipos de cartas|cardtypes|diferentes tipos/.test(key))type='anatomy';
+ else if(/tinta|ink type|seis tipos/.test(key))type='inks';
+ else if(/tapete|zonas de juego|preparación|partida|mesa|playsheet/.test(key))type='board';
+ else if(/desafío|daño|challenge/.test(key))type='challenge';
+ else if(/ubicación|location|casita/.test(key))type='location';
+ else if(/objeto|item/.test(key))type='item';
+ const data={
+  song:{title:'ONE JUMP AHEAD',kicker:'ESQUEMA LOCAL · ACCIÓN • CANCIÓN',desc:'Coste 2 · Tinta Zafiro. Un personaje de coste 2 o más puede agotarse para cantarla gratis.',detail:'Efecto de la carta: pon la carta superior de tu mazo en tu tintero boca abajo y agotada. La canción es una acción y normalmente va al descarte después de resolverse.',accent:'#168bc0'},
+  anatomy:{title:'Anatomía de una carta',kicker:'ESQUEMA LOCAL · CÓMO LEERLA',desc:'Busca el coste, el nombre, el símbolo de tinta, el tipo de carta y el texto de reglas.',detail:'En una carta de personaje también verás sus valores de fuerza, voluntad y lore. No todas las clases de carta comparten exactamente los mismos campos.',accent:'#9d6fcb'},
+  inks:{title:'Los seis tipos de tinta',kicker:'ESQUEMA LOCAL · COLORES',desc:'Ámbar, Amatista, Esmeralda, Rubí, Zafiro y Acero.',detail:'En un mazo construido normal eliges hasta dos tipos de tinta. Las descripciones de estilo de cada color son tendencias, no reglas que todas las cartas deban seguir.',accent:'#c99a40'},
+  board:{title:'Zonas de la partida',kicker:'ESQUEMA LOCAL · MESA DE JUEGO',desc:'Organiza tu mazo, mano, tintero, personajes, objetos, ubicaciones y descarte.',detail:'El mazo y la mano no son la zona de juego. El tintero guarda las cartas de tinta boca abajo; cada unidad preparada puede agotarse para pagar costes.',accent:'#53bba1'},
+  challenge:{title:'Cómo funciona un desafío',kicker:'ESQUEMA LOCAL · COMBATE',desc:'La fuerza determina el daño que cada personaje inflige; la voluntad indica cuánto daño puede soportar.',detail:'Normalmente eliges un personaje rival agotado como objetivo. El daño se aplica a ambos personajes según su fuerza y permanece mientras sigan en juego, salvo que un efecto lo quite.',accent:'#e07e62'},
+  location:{title:'Carta de ubicación',kicker:'ESQUEMA LOCAL · UBICACIONES',desc:'Una ubicación tiene coste, texto propio y un valor de lore.',detail:'Lee el texto de la carta para descubrir sus beneficios. Los personajes pueden desplazarse a ubicaciones pagando su coste de movimiento cuando las reglas y habilidades lo permitan.',accent:'#5da8d8'},
+  item:{title:'Carta de objeto',kicker:'ESQUEMA LOCAL · OBJETOS',desc:'Los objetos permanecen en juego y pueden activar habilidades según indique su texto.',detail:'Comprueba coste, tipo y habilidad. Algunas habilidades requieren agotar el objeto o pagar un coste adicional.',accent:'#d7b44e'},
+  general:{title:'Guía visual de Lorcana',kicker:'ESQUEMA LOCAL · REFERENCIA',desc:'Este gráfico integrado sustituye a la fotografía cuando su servidor no permite mostrarla.',detail:'Usa las etiquetas y el capítulo que lo rodea como referencia. Las ilustraciones originales pueden abrirse desde su fuente cuando el servidor lo permita.',accent:'#89a2db'}
+ };
+ const d=data[type];
+ let svg='';
+ if(type==='song'){
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="Esquema didáctico de la carta One Jump Ahead"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14204d"/><stop offset="1" stop-color="#2d4981"/></linearGradient><linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54c1e8"/><stop offset="1" stop-color="#2749a7"/></linearGradient></defs><rect width="1000" height="600" fill="url(#bg)"/><circle cx="800" cy="90" r="150" fill="#fff" opacity=".06"/><circle cx="750" cy="480" r="190" fill="#56d0df" opacity=".08"/><rect x="72" y="32" width="355" height="536" rx="26" fill="#d6bd88" stroke="#fff0c4" stroke-width="5"/><rect x="92" y="52" width="315" height="496" rx="18" fill="#f6e9c7"/><rect x="92" y="52" width="315" height="65" rx="18" fill="#1a2242"/><path d="M92 92H407V117H92Z" fill="#1a2242"/><circle cx="130" cy="86" r="25" fill="#fff0c8"/><text x="130" y="95" text-anchor="middle" font-size="29" font-weight="900" fill="#1a2242">2</text><text x="250" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">EJEMPLO DE CANCIÓN</text><rect x="111" y="134" width="277" height="157" rx="12" fill="url(#art)"/><path d="M135 268Q205 180 276 227T366 164" fill="none" stroke="#d8fbff" stroke-width="7" stroke-linecap="round"/><path d="M150 257l18 -28 18 28zM314 188l17 -27 17 27z" fill="#ffe19c"/><circle cx="240" cy="200" r="43" fill="#ffcb7c" opacity=".9"/><path d="M220 218l24 -39 15 27 20 -12 -12 38 -47 3z" fill="#27376a"/><text x="250" y="322" text-anchor="middle" font-size="25" font-weight="900" fill="#16214a" font-family="Arial,sans-serif">ONE JUMP AHEAD</text><rect x="111" y="340" width="277" height="39" rx="7" fill="#138ac0"/><text x="250" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#fff">ACCIÓN · CANCIÓN</text><text x="128" y="410" font-family="Arial,sans-serif" font-size="17" fill="#172344">Tinta: Zafiro</text><text x="128" y="438" font-family="Arial,sans-serif" font-size="17" fill="#172344">Cantante: coste 2 o más</text><text x="128" y="466" font-family="Arial,sans-serif" font-size="17" fill="#172344">Efecto: carta superior al tintero</text><text x="128" y="493" font-family="Arial,sans-serif" font-size="17" fill="#172344">Boca abajo y agotada</text><text x="500" y="111" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#fff">QUÉ DEBES RECORDAR</text><rect x="500" y="145" width="430" height="90" rx="16" fill="#fff" opacity=".1" stroke="#fff" stroke-opacity=".25"/><circle cx="542" cy="190" r="22" fill="#f4d785"/><text x="542" y="198" text-anchor="middle" font-size="23" font-weight="900" fill="#172047">1</text><text x="581" y="183" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#fff">Puedes pagar 2 tintas</text><text x="581" y="208" font-family="Arial,sans-serif" font-size="17" fill="#e0e7ff">o cantarla con un personaje elegible.</text><rect x="500" y="251" width="430" height="105" rx="16" fill="#fff" opacity=".1" stroke="#fff" stroke-opacity=".25"/><circle cx="542" cy="303" r="22" fill="#89d6e7"/><text x="542" y="311" text-anchor="middle" font-size="23" font-weight="900" fill="#172047">2</text><text x="581" y="293" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#fff">Resuelve el efecto</text><text x="581" y="319" font-family="Arial,sans-serif" font-size="17" fill="#e0e7ff">La carta superior va al tintero.</text><rect x="500" y="372" width="430" height="105" rx="16" fill="#fff" opacity=".1" stroke="#fff" stroke-opacity=".25"/><circle cx="542" cy="424" r="22" fill="#ffb58d"/><text x="542" y="432" text-anchor="middle" font-size="23" font-weight="900" fill="#172047">3</text><text x="581" y="414" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#fff">La tinta entra agotada</text><text x="581" y="440" font-family="Arial,sans-serif" font-size="17" fill="#e0e7ff">No queda preparada para pagar ahora.</text><text x="500" y="525" font-family="Arial,sans-serif" font-size="16" fill="#e5e9fc">Esquema educativo local, no una reproducción</text><text x="500" y="547" font-family="Arial,sans-serif" font-size="16" fill="#e5e9fc">oficial de la ilustración de la carta.</text></svg>`;
+ }else if(type==='inks'){
+ const inks=[['ÁMBAR','#e5b943'],['AMATISTA','#986cc5'],['ESMERALDA','#349b70'],['RUBÍ','#d84d4e'],['ZAFIRO','#418bda'],['ACERO','#7c91a7']];
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-label="Los seis tipos de tinta de Lorcana"><rect width="1000" height="520" fill="#f8f2e3"/><text x="500" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#172247">LOS SEIS TIPOS DE TINTA</text>${inks.map((x,i)=>{let cx=170+i*132;return `<circle cx="${cx}" cy="210" r="51" fill="${x[1]}" stroke="#fff" stroke-width="7"/><circle cx="${cx}" cy="210" r="34" fill="none" stroke="#172247" stroke-width="3" opacity=".6"/><path d="M${cx-15} 214l12 -19 14 25 12 -13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="${cx}" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#172247">${x[0]}</text>`}).join('')}<rect x="90" y="360" width="820" height="92" rx="18" fill="#e6decd"/><text x="500" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="800" fill="#172247">Construcción de mazos</text><text x="500" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#343b55">En Core Constructed normalmente eliges una o dos tintas.</text><text x="500" y="489" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#656070">Esquema de colores didáctico</text></svg>`;
+ }else if(type==='board'){
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="Zonas esquemáticas de juego de Lorcana"><rect width="1000" height="600" rx="24" fill="#efe6d1"/><text x="500" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#182247">ORGANIZA TU ZONA DE JUEGO</text><rect x="35" y="80" width="930" height="215" rx="20" fill="#cadcc9" stroke="#617b75" stroke-width="4"/><text x="60" y="112" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#1a3c40">TU LADO DE LA MESA</text>${[['MAZO',65,137],['TINTERO',225,137],['PERSONAJES Y OBJETOS',390,137],['UBICACIONES',675,137],['DESCARTE',835,137]].map((z,i)=>`<rect x="${z[1]}" y="${z[2]}" width="${i===2?245:125}" height="112" rx="12" fill="${['#fff5da','#d7eaff','#fff','#e5d9f4','#edd0c8'][i]}" stroke="#60717a" stroke-width="2"/><text x="${z[1]+(i===2?122:62)}" y="${z[2]+28}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${i===2?13:14}" font-weight="900" fill="#1b2747">${z[0]}</text>${Array.from({length:i===2?4:2},(_,j)=>`<rect x="${z[1]+15+j*24}" y="${z[2]+45}" width="18" height="39" rx="3" fill="${['#d5bd86','#7da4d3','#ba90c7','#6d8d89'][j%4]}" stroke="#fff" stroke-width="2"/>`).join('')}`).join('')}<rect x="35" y="325" width="930" height="215" rx="20" fill="#d8d7e7" stroke="#656b88" stroke-width="4"/><text x="60" y="360" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#26294e">LADO DEL RIVAL</text>${[['MAZO',65,385],['TINTERO',225,385],['PERSONAJES Y OBJETOS',390,385],['UBICACIONES',675,385],['DESCARTE',835,385]].map((z,i)=>`<rect x="${z[1]}" y="${z[2]}" width="${i===2?245:125}" height="112" rx="12" fill="${['#fff5da','#d7eaff','#fff','#e5d9f4','#edd0c8'][i]}" stroke="#656b88" stroke-width="2"/><text x="${z[1]+(i===2?122:62)}" y="${z[2]+28}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${i===2?13:14}" font-weight="900" fill="#1b2747">${z[0]}</text>${Array.from({length:i===2?4:2},(_,j)=>`<rect x="${z[1]+15+j*24}" y="${z[2]+45}" width="18" height="39" rx="3" fill="${['#d5bd86','#7da4d3','#ba90c7','#6d8d89'][j%4]}" stroke="#fff" stroke-width="2"/>`).join('')}`).join('')}<text x="500" y="578" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#46455d">Añade una zona para llevar la cuenta del lore visible para ambos.</text></svg>`;
+ }else if(type==='challenge'){
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" role="img" aria-label="Esquema de fuerza y voluntad en un desafío"><rect width="1000" height="570" fill="#f7f0e1"/><text x="500" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#172247">DOS PERSONAJES SE DESAFÍAN</text>${[{x:80,title:'TU PERSONAJE',c:'#508fca',s:4,w:3},{x:650,title:'PERSONAJE RIVAL',c:'#ca7858',s:3,w:4}].map(o=>`<rect x="${o.x}" y="100" width="270" height="300" rx="20" fill="#fff" stroke="${o.c}" stroke-width="5"/><rect x="${o.x+22}" y="127" width="226" height="115" rx="12" fill="${o.c}" opacity=".2"/><circle cx="${o.x+135}" cy="181" r="38" fill="${o.c}" opacity=".7"/><path d="M${o.x+82} 225Q${o.x+135} 176 ${o.x+188} 225" fill="none" stroke="${o.c}" stroke-width="12" stroke-linecap="round"/><text x="${o.x+135}" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#172247">${o.title}</text><rect x="${o.x+24}" y="299" width="96" height="72" rx="12" fill="#e7e1f5"/><text x="${o.x+72}" y="325" text-anchor="middle" font-size="13" font-weight="800" fill="#172247">FUERZA</text><text x="${o.x+72}" y="357" text-anchor="middle" font-size="27" font-weight="900" fill="#172247">${o.s}</text><rect x="${o.x+150}" y="299" width="96" height="72" rx="12" fill="#f7e8ca"/><text x="${o.x+198}" y="325" text-anchor="middle" font-size="13" font-weight="800" fill="#172247">VOLUNTAD</text><text x="${o.x+198}" y="357" text-anchor="middle" font-size="27" font-weight="900" fill="#172247">${o.w}</text>`).join('')}<path d="M385 240H605" stroke="#172247" stroke-width="8" stroke-linecap="round"/><path d="M580 218l26 22 -26 22" fill="none" stroke="#172247" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="500" y="207" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#172247">DAÑO</text><rect x="155" y="440" width="690" height="78" rx="18" fill="#172247"/><text x="500" y="472" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#fff">La fuerza indica el daño que se inflige.</text><text x="500" y="499" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#e8e8f1">La voluntad ayuda a determinar cuándo es desterrado.</text></svg>`;
+ }else if(type==='anatomy'){
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="Partes principales de una carta de Lorcana"><rect width="1000" height="600" fill="#f4ecd9"/><text x="500" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#172247">CÓMO LEER UNA CARTA</text><rect x="335" y="76" width="330" height="472" rx="24" fill="#1f2b50" stroke="#bd9d60" stroke-width="7"/><rect x="357" y="98" width="286" height="430" rx="16" fill="#fff3d6"/><rect x="357" y="98" width="286" height="59" rx="14" fill="#27325d"/><circle cx="390" cy="127" r="22" fill="#fff0c8"/><text x="390" y="135" text-anchor="middle" font-size="23" font-weight="900" fill="#172247">3</text><text x="500" y="135" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">NOMBRE</text><rect x="375" y="171" width="250" height="132" rx="10" fill="#8abfe0"/><path d="M390 287L445 215l39 44 47 -55 76 83z" fill="#5d88b4"/><rect x="375" y="316" width="250" height="39" rx="6" fill="#4284ac"/><text x="500" y="341" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">TIPO DE CARTA</text><text x="390" y="385" font-size="15" font-weight="700" fill="#172247">Texto de reglas</text><line x1="390" y1="400" x2="600" y2="400" stroke="#8b866f" stroke-width="2"/><line x1="390" y1="416" x2="582" y2="416" stroke="#8b866f" stroke-width="2"/><line x1="390" y1="432" x2="588" y2="432" stroke="#8b866f" stroke-width="2"/><rect x="383" y="466" width="68" height="44" rx="8" fill="#e7ddf5"/><text x="417" y="484" text-anchor="middle" font-size="11" font-weight="900" fill="#172247">FUERZA</text><text x="417" y="501" text-anchor="middle" font-size="17" font-weight="900" fill="#172247">4</text><rect x="464" y="466" width="68" height="44" rx="8" fill="#f7e3c3"/><text x="498" y="484" text-anchor="middle" font-size="11" font-weight="900" fill="#172247">VOLUNTAD</text><text x="498" y="501" text-anchor="middle" font-size="17" font-weight="900" fill="#172247">5</text><rect x="545" y="466" width="68" height="44" rx="8" fill="#d6f1e3"/><text x="579" y="484" text-anchor="middle" font-size="11" font-weight="900" fill="#172247">LORE</text><text x="579" y="501" text-anchor="middle" font-size="17" font-weight="900" fill="#172247">2</text><g font-family="Arial,sans-serif" font-weight="900" fill="#172247"><text x="63" y="146" font-size="20">COSTE</text><text x="63" y="171" font-size="15">Qué pagas para jugar.</text><path d="M190 148H320L365 127" fill="none" stroke="#b18b42" stroke-width="4"/><text x="62" y="248" font-size="20">NOMBRE</text><text x="62" y="273" font-size="15">Identifica la carta.</text><path d="M185 250H295L374 127" fill="none" stroke="#b18b42" stroke-width="4"/><text x="700" y="170" font-size="20">TINTA</text><text x="700" y="195" font-size="15">Color de la carta.</text><path d="M690 176H652L641 126" fill="none" stroke="#b18b42" stroke-width="4"/><text x="700" y="283" font-size="20">TEXTO</text><text x="700" y="308" font-size="15">Habilidades y efectos.</text><path d="M690 290H650L623 376" fill="none" stroke="#b18b42" stroke-width="4"/><text x="700" y="408" font-size="20">VALORES</text><text x="700" y="433" font-size="15">Personajes: fuerza,</text><text x="700" y="454" font-size="15">voluntad y lore.</text><path d="M690 415H656L613 486" fill="none" stroke="#b18b42" stroke-width="4"/></g></svg>`;
+ }else{
+ const title=d.title;
+ svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="${title}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172247"/><stop offset="1" stop-color="#445a91"/></linearGradient></defs><rect width="1000" height="560" fill="url(#g)"/><circle cx="810" cy="95" r="145" fill="${d.accent}" opacity=".27"/><circle cx="170" cy="460" r="120" fill="${d.accent}" opacity=".23"/><text x="500" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#fff">${d.title}</text><rect x="75" y="135" width="850" height="300" rx="25" fill="#fff" opacity=".94"/><g transform="translate(125 190)"><rect width="165" height="218" rx="18" fill="#f1e6ce" stroke="${d.accent}" stroke-width="6"/><rect x="17" y="17" width="131" height="75" rx="10" fill="${d.accent}" opacity=".8"/><circle cx="82" cy="53" r="23" fill="#fff" opacity=".72"/><rect x="17" y="109" width="131" height="14" rx="7" fill="#c8b995"/><rect x="17" y="135" width="111" height="11" rx="5" fill="#c8b995"/><rect x="17" y="156" width="121" height="11" rx="5" fill="#c8b995"/><rect x="17" y="177" width="77" height="11" rx="5" fill="#c8b995"/></g><text x="350" y="218" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#172247">REFERENCIA VISUAL</text><text x="350" y="265" font-family="Arial,sans-serif" font-size="20" fill="#2c355b">${d.desc.split('. ')[0].replace(/&/g,'&amp;')}</text><text x="350" y="302" font-family="Arial,sans-serif" font-size="18" fill="#3e476a">Esquema de apoyo para estudiar.</text><rect x="350" y="342" width="450" height="48" rx="12" fill="${d.accent}"/><text x="575" y="372" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#fff">IMAGEN DIDÁCTICA INTEGRADA</text><text x="500" y="495" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#eaf0ff">Este gráfico no depende de una imagen remota.</text></svg>`;
+ }
+ const wrap=document.createElement('div');wrap.className='image-fallback';wrap.setAttribute('role','group');wrap.setAttribute('aria-label',d.title);
+ const art=document.createElement('div');art.className='fallback-art';art.innerHTML=svg;
+ const copy=document.createElement('div');copy.className='fallback-copy';
+ const kick=document.createElement('span');kick.className='fallback-kicker';kick.textContent=d.kicker;
+ const h=document.createElement('h3');h.textContent=d.title;
+ const p=document.createElement('p');p.textContent=d.desc;
+ const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Ver explicación de la imagen';const detailP=document.createElement('p');detailP.textContent=d.detail;details.append(summary,detailP);
+ copy.append(kick,h,p,details);
+ const source=document.createElement('a');source.href=img.dataset.source||img.src;source.target='_blank';source.rel='noopener';source.textContent='Intentar abrir la imagen original ↗';copy.appendChild(source);
+ wrap.append(art,copy);return wrap;
+}
+document.querySelectorAll('.chapter img, .hero-art').forEach(img=>{
+ img.dataset.source=img.getAttribute('src')||img.src;
+ img.addEventListener('click',()=>{if(!img.naturalWidth)return;lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt||'Imagen de Lorcana';lightboxCaption.textContent=img.closest('figure')?.querySelector('figcaption')?.textContent||img.alt||'Imagen ampliada';lightboxSource.href=img.dataset.source;if(lightbox.showModal)lightbox.showModal();});
+ const showFallback=()=>{if(img.dataset.fallbackShown)return;img.dataset.fallbackShown='1';const visual=localIllustration(img);img.insertAdjacentElement('afterend',visual);img.style.display='none';};
+ img.addEventListener('error',showFallback);
+ if(img.complete && img.naturalWidth===0 && (img.getAttribute('src')||img.currentSrc))showFallback();
+});
+document.getElementById('closeLightbox').addEventListener('click',()=>lightbox.close());lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close();});
+// Las fases funcionan como un recordatorio visual seleccionable.
+const flowSteps=[...document.querySelectorAll('.turn-flow .flow-step')];flowSteps.forEach(step=>{step.tabIndex=0;step.setAttribute('role','button');step.setAttribute('aria-pressed',String(step.classList.contains('active')));step.addEventListener('click',()=>{flowSteps.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});step.classList.add('active');step.setAttribute('aria-pressed','true');});step.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step.click();}});});
+</script>
+</body>
+</html>
